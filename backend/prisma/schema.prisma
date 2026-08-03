@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+enum AdminRole {
+  ADMIN
+  STAFF
+}
+
+model MenuItem {
+  id          String   @id @default(cuid())
+  category    String
+  name        String
+  description String
+  price       String
+  imageUrl    String?  @map("image_url")
+  dietaryTags String[] @map("dietary_tags")
+  isAvailable Boolean  @default(true) @map("is_available")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("menu_items")
+}
+
+model Reservation {
+  id               String            @id @default(cuid())
+  customerName     String            @map("customer_name")
+  email            String
+  phone            String?
+  date             DateTime          @db.Date
+  timeSlot         String            @map("time_slot")
+  partySize        Int               @map("party_size")
+  specialRequests  String?           @map("special_requests")
+  status           ReservationStatus @default(PENDING)
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+
+  @@index([date, timeSlot])
+  @@map("reservations")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contact_messages")
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         AdminRole @default(STAFF)
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@map("admin_users")
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  customerName String   @map("customer_name")
+  rating       Int
+  comment      String
+  isApproved   Boolean  @default(false) @map("is_approved")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("reviews")
+}

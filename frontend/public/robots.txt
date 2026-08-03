@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sablefire.com/sitemap.xml
