@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Sablefire | Wood-Fired Mediterranean Restaurant in Seattle</title>
+<meta name="description" content="Sablefire is a wood-fired Mediterranean restaurant in Seattle's Pioneer Square. Live-fire seafood, hearth breads, and a coastal wine list. Reserve a table tonight." />
+<meta name="keywords" content="wood-fired restaurant Seattle, Mediterranean restaurant Seattle, Pioneer Square fine dining, live fire seafood, Seattle dinner reservations" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://sablefire.com/" />
+<meta property="og:type" content="restaurant" />
+<meta property="og:title" content="Sablefire | Wood-Fired Mediterranean in Seattle" />
+<meta property="og:description" content="Live-fire Mediterranean cooking in Pioneer Square. Reserve a table at Sablefire." />
+<meta property="og:url" content="https://sablefire.com/" />
+<meta property="og:image" content="https://sablefire.com/images/dining-room.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sablefire | Wood-Fired Mediterranean in Seattle" />
+<meta name="twitter:description" content="Live-fire Mediterranean cooking in Pioneer Square, Seattle." />
+<meta name="twitter:image" content="https://sablefire.com/images/dining-room.jpg" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Sablefire","image":"https://sablefire.com/images/dining-room.jpg","url":"https://sablefire.com/","telephone":"+1-206-555-0142","priceRange":"$$$","servesCuisine":["Mediterranean","Seafood","Wood-fired"],"address":{"@type":"PostalAddress","streetAddress":"114 South Jackson Street","addressLocality":"Seattle","addressRegion":"WA","postalCode":"98104","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":47.5995,"longitude":-122.3331},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"16:30","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"16:30","closes":"21:00"}],"acceptsReservations":"https://sablefire.com/reservations","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"612"},"review":[{"@type":"Review","author":{"@type":"Person","name":"Marisol Vega"},"reviewRating":{"@type":"Rating","ratingValue":"5"},"reviewBody":"The whole branzino off the hearth is the best thing I have eaten in Seattle this year."}]}
+</script>
+<link rel="preload" as="image" href="images/dining-room-md.jpg" imagesrcset="images/dining-room-sm.jpg 520w, images/dining-room-md.jpg 900w, images/dining-room.jpg 1600w" imagesizes="100vw" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0E0C0B; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #E3C173; text-decoration: none; }
+  a:hover { color: #F3DFAE; }
+  input, textarea, select, button { font-family: inherit; }
+  ::selection { background: #C6522A; color: #FFF3E4; }
+  @keyframes sfRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  @keyframes sfFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sfEmber { 0% { transform: translateY(0) scale(1); opacity: .0; } 20% { opacity: .8; } 100% { transform: translateY(-220px) scale(.4); opacity: 0; } }
+  @keyframes sfPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(198,82,42,.55); } 70% { box-shadow: 0 0 0 18px rgba(198,82,42,0); } }
+  @keyframes sfShimmer { 0% { background-position: -420px 0; } 100% { background-position: 420px 0; } }
+  @keyframes sfDraw { to { stroke-dashoffset: 0; } }
+  @keyframes sfPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+</style>
+</helmet>
+
+<div style="background:#0E0C0B;color:#EDE6DA;font-family:'Jost',system-ui,sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;position:relative">
+
+  <div ref="{{ progressRef }}" style="position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,#C6522A,#E3C173);z-index:120;transition:width .08s linear"></div>
+
+  <header ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:110;padding:18px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:20px;background:transparent;border-bottom:1px solid transparent;transition:background .45s ease,border-color .45s ease,padding .45s ease,backdrop-filter .45s ease">
+    <a href="#home" onClick="{{ goHome }}" style="display:flex;align-items:baseline;gap:10px;min-height:44px;align-content:center;flex-wrap:wrap">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.16em;color:#EDE6DA;text-transform:uppercase">Sablefire</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.34em;color:#9C8B6A;text-transform:uppercase">est. 2019</span>
+    </a>
+    <nav aria-label="Primary" style="display:{{ deskNav }};align-items:center;gap:clamp(18px,2.4vw,38px)">
+      <a href="#home" onClick="{{ goHome }}" style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#C9C0B2;padding:12px 0;transition:color .3s" style-hover="color:#E3C173">Home</a>
+      <a href="#menu" onClick="{{ goMenu }}" style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#C9C0B2;padding:12px 0;transition:color .3s" style-hover="color:#E3C173">Menu</a>
+      <a href="#gallery" onClick="{{ goGallery }}" style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#C9C0B2;padding:12px 0;transition:color .3s" style-hover="color:#E3C173">Gallery</a>
+      <a href="#contact" onClick="{{ goContact }}" style="font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#C9C0B2;padding:12px 0;transition:color .3s" style-hover="color:#E3C173">Visit</a>
+      <a href="#reservations" onClick="{{ goReserve }}" style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#0E0C0B;background:#E3C173;padding:14px 24px;border-radius:2px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .3s" style-hover="transform:translateY(-2px);background:#F3DFAE" style-active="transform:translateY(0) scale(.97)">Reserve</a>
+    </nav>
+    <button type="button" aria-label="Open menu" onClick="{{ toggleDrawer }}" style="display:{{ mobNav }};width:46px;height:46px;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(201,162,74,.35);border-radius:2px;cursor:pointer;flex-direction:column;gap:5px">
+      <span style="display:block;width:18px;height:1px;background:#E3C173"></span>
+      <span style="display:block;width:18px;height:1px;background:#E3C173"></span>
+      <span style="display:block;width:12px;height:1px;background:#E3C173"></span>
+    </button>
+  </header>
+
+  <div style="{{ drawerStyle }}">
+    <div style="display:flex;justify-content:flex-end;padding:18px">
+      <button type="button" aria-label="Close menu" onClick="{{ toggleDrawer }}" style="width:46px;height:46px;background:transparent;border:1px solid rgba(201,162,74,.35);color:#E3C173;font-size:20px;cursor:pointer;border-radius:2px">×</button>
+    </div>
+    <nav aria-label="Mobile" style="display:flex;flex-direction:column;gap:6px;padding:20px 28px">
+      <a href="#home" onClick="{{ goHome }}" style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#EDE6DA;padding:12px 0;border-bottom:1px solid rgba(201,162,74,.14)">Home</a>
+      <a href="#menu" onClick="{{ goMenu }}" style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#EDE6DA;padding:12px 0;border-bottom:1px solid rgba(201,162,74,.14)">Menu</a>
+      <a href="#reservations" onClick="{{ goReserve }}" style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#EDE6DA;padding:12px 0;border-bottom:1px solid rgba(201,162,74,.14)">Reservations</a>
+      <a href="#gallery" onClick="{{ goGallery }}" style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#EDE6DA;padding:12px 0;border-bottom:1px solid rgba(201,162,74,.14)">Gallery</a>
+      <a href="#contact" onClick="{{ goContact }}" style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#EDE6DA;padding:12px 0">Visit &amp; Contact</a>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:#8B8073;margin-top:28px;line-height:2">114 S JACKSON ST<br />SEATTLE, WA 98104<br />+1 (206) 555-0142</p>
+    </nav>
+  </div>
+
+  <main ref="{{ pageRef }}" style="animation:sfFade .6s ease both">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <section aria-labelledby="hero-title" style="position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px clamp(18px,4vw,56px) clamp(40px,6vh,72px);overflow:hidden">
+        <img src="images/dining-room-md.jpg" srcset="images/dining-room-sm.jpg 520w, images/dining-room-md.jpg 900w, images/dining-room.jpg 1600w" sizes="100vw" width="1536" height="1024" fetchpriority="high" decoding="async" alt="The candlelit Sablefire dining room at dusk with the open hearth kitchen behind" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;animation:sfFade 1.6s ease both" />
+        <div style="position:absolute;inset:0;background:radial-gradient(110% 80% at 70% 35%,rgba(122,48,18,.45) 0%,rgba(14,12,11,.6) 55%,rgba(14,12,11,.9) 100%)"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,#0E0C0B 3%,rgba(14,12,11,.82) 32%,rgba(14,12,11,.3) 74%)"></div>
+        <div ref="{{ emberRef }}" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+        <div style="position:relative;max-width:1180px;width:100%;margin:0 auto">
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.42em;color:#C6864A;text-transform:uppercase;margin:0 0 22px;animation:sfRise .9s cubic-bezier(.2,.8,.2,1) .1s both">Pioneer Square &middot; Seattle</p>
+          <h1 id="hero-title" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,9.2vw,132px);line-height:.94;letter-spacing:-.015em;margin:0;color:#F4EEE3;text-wrap:balance">
+            <span style="display:inline-block;animation:sfRise 1s cubic-bezier(.2,.8,.2,1) .22s both">Cooked</span>
+            <span style="display:inline-block;animation:sfRise 1s cubic-bezier(.2,.8,.2,1) .34s both">only</span>
+            <span style="display:inline-block;animation:sfRise 1s cubic-bezier(.2,.8,.2,1) .46s both">by</span>
+            <span style="display:inline-block;font-style:italic;color:#E3C173;animation:sfRise 1s cubic-bezier(.2,.8,.2,1) .58s both">fire.</span>
+          </h1>
+          <p style="max-width:52ch;font-size:clamp(15px,1.5vw,19px);line-height:1.75;color:#B7AC9C;margin:26px 0 38px;text-wrap:pretty;animation:sfRise 1s cubic-bezier(.2,.8,.2,1) .72s both">Mediterranean live-fire cooking on a single oak hearth — whole fish, hand-rolled flatbread, and coastal wine, four blocks from the water.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;animation:sfRise 1s cubic-bezier(.2,.8,.2,1) .86s both">
+            <a href="#reservations" onClick="{{ goReserve }}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 34px;background:#C6522A;color:#FFF3E4;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-radius:2px;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .3s" style-hover="transform:translateY(-3px);background:#D96034" style-active="transform:translateY(0) scale(.98)">Reserve a Table</a>
+            <a href="#menu" onClick="{{ goMenu }}" style="display:inline-flex;align-items:center;min-height:56px;padding:0 34px;border:1px solid rgba(227,193,115,.42);color:#E3C173;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border-radius:2px;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s" style-hover="transform:translateY(-3px);background:rgba(227,193,115,.08);border-color:#E3C173" style-active="transform:translateY(0) scale(.98)">View Menu</a>
+          </div>
+        </div>
+        <div aria-hidden="true" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.36em;color:#6E6558;animation:sfFade 1.4s ease 1.4s both">SCROLL</div>
+      </section>
+
+      <section aria-labelledby="featured-title" data-reveal="1" style="padding:clamp(70px,10vh,130px) 0;border-top:1px solid rgba(201,162,74,.12);opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;max-width:1180px;margin:0 auto 46px;padding:0 clamp(18px,4vw,56px)">
+          <div>
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.38em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">01 — From the hearth</p>
+            <h2 id="featured-title" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,5vw,62px);line-height:1.02;margin:0;color:#F4EEE3">Signature plates</h2>
+          </div>
+          <a href="#menu" onClick="{{ goMenu }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid rgba(227,193,115,.4)">Full menu →</a>
+        </div>
+        <div onMouseEnter="{{ pauseMarquee }}" onMouseLeave="{{ resumeMarquee }}" style="overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)">
+          <div ref="{{ marqueeRef }}" style="display:flex;gap:22px;width:max-content;padding:0 clamp(18px,4vw,56px)">
+            <sc-for list="{{ featuredLoop }}" as="dish" hint-placeholder-count="4">
+              <article style="width:clamp(250px,26vw,340px);flex:0 0 auto">
+                <div style="height:clamp(280px,32vw,400px);border-radius:2px;overflow:hidden;background:#1A1210;border:1px solid rgba(201,162,74,.16);transition:transform .6s cubic-bezier(.2,.8,.2,1)" style-hover="transform:translateY(-8px)">
+                  <img src="{{ dish.img }}" srcset="{{ dish.srcset }}" sizes="(max-width: 700px) 60vw, 340px" width="900" height="720" loading="lazy" decoding="async" alt="{{ dish.alt }}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1)" style-hover="transform:scale(1.05)" />
+                </div>
+                <h3 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;margin:18px 0 6px;color:#F4EEE3">{{ dish.name }}</h3>
+                <p style="font-size:13.5px;line-height:1.65;color:#948A7C;margin:0 0 8px">{{ dish.desc }}</p>
+                <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#C9A24A;margin:0">{{ dish.price }}</p>
+              </article>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-title" data-reveal="1" style="padding:clamp(70px,10vh,130px) clamp(18px,4vw,56px);background:#12100E;opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)">
+        <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,5vw,72px);align-items:center">
+          <div style="aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:#15100D;border:1px solid rgba(201,162,74,.16)">
+            <img src="images/chef-plating-md.jpg" srcset="images/chef-plating-sm.jpg 520w, images/chef-plating-md.jpg 900w, images/chef-plating.jpg 1600w" sizes="(max-width: 700px) 92vw, 520px" width="900" height="720" loading="lazy" decoding="async" alt="Chef Noor Haddad finishing a hearth-roasted plate with micro herbs in the open kitchen" style="width:100%;height:100%;object-fit:cover;object-position:60% center;display:block" />
+          </div>
+          <div>
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.38em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">02 — Our story</p>
+            <h2 id="about-title" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.06;margin:0 0 24px;color:#F4EEE3">One fire, lit at noon, out at midnight.</h2>
+            <p style="font-size:16px;line-height:1.85;color:#B0A596;margin:0 0 18px;text-wrap:pretty">Sablefire has no gas line. Everything that reaches your table passes over a single oak-and-madrona hearth that chef Noor Haddad lights each afternoon — a discipline borrowed from the coastal grills of Cádiz and Beirut, where her family has cooked for three generations.</p>
+            <p style="font-size:16px;line-height:1.85;color:#B0A596;margin:0 0 32px;text-wrap:pretty">We buy whole fish from boats at Fishermen's Terminal, mill our flour weekly, and change a third of the menu with the tide charts. Nothing is plated that the fire didn't touch.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:24px;border-top:1px solid rgba(201,162,74,.16);padding-top:26px">
+              <div><p style="font-family:'Cormorant Garamond',serif;font-size:38px;color:#E3C173;margin:0">4.8</p><p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#8B8073;text-transform:uppercase;margin:4px 0 0">612 reviews</p></div>
+              <div><p style="font-family:'Cormorant Garamond',serif;font-size:38px;color:#E3C173;margin:0">7</p><p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#8B8073;text-transform:uppercase;margin:4px 0 0">years on Jackson</p></div>
+              <div><p style="font-family:'Cormorant Garamond',serif;font-size:38px;color:#E3C173;margin:0">1</p><p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#8B8073;text-transform:uppercase;margin:4px 0 0">hearth, no gas</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="reviews-title" data-reveal="1" style="padding:clamp(70px,10vh,130px) clamp(18px,4vw,56px);opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)">
+        <div style="max-width:900px;margin:0 auto;text-align:center">
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.38em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">03 — Guests</p>
+          <h2 id="reviews-title" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,4vw,50px);margin:0 0 46px;color:#F4EEE3">What the room says</h2>
+          <div style="overflow:hidden">
+            <div ref="{{ quoteRef }}" style="display:flex;transition:transform .7s cubic-bezier(.4,0,.2,1)">
+              <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+                <blockquote style="flex:0 0 100%;margin:0;padding:0 clamp(6px,3vw,40px)">
+                  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(21px,2.7vw,32px);line-height:1.5;color:#E8E0D3;margin:0 0 26px;text-wrap:pretty">“{{ r.quote }}”</p>
+                  <footer style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.24em;color:#9C8B6A;text-transform:uppercase">{{ r.who }} — {{ r.src }}</footer>
+                </blockquote>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:10px;margin-top:38px">
+            <sc-for list="{{ reviewDots }}" as="d" hint-placeholder-count="3">
+              <button type="button" aria-label="{{ d.label }}" onClick="{{ d.onClick }}" style="{{ d.style }}"></button>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ig-title" data-reveal="1" style="padding:0 0 clamp(70px,10vh,130px);opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)">
+        <div style="max-width:1180px;margin:0 auto 34px;padding:0 clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px">
+          <h2 id="ig-title" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(28px,3.6vw,44px);margin:0;color:#F4EEE3">@sablefire</h2>
+          <a href="#gallery" onClick="{{ goGallery }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:10px 0">Open gallery →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(140px,20vw,220px),1fr));gap:6px;padding:0 clamp(18px,4vw,56px);max-width:1180px;margin:0 auto">
+          <sc-for list="{{ igTiles }}" as="t" hint-placeholder-count="6">
+            <div style="aspect-ratio:1;overflow:hidden;background:#15100D;border:1px solid rgba(201,162,74,.12)">
+              <img src="{{ t.img }}" srcset="{{ t.srcset }}" sizes="(max-width: 700px) 46vw, 220px" width="520" height="520" loading="lazy" decoding="async" alt="{{ t.alt }}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s" style-hover="transform:scale(1.08);filter:brightness(1.15)" />
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isMenu }}">
+    <div style="padding:clamp(120px,16vh,180px) clamp(18px,4vw,56px) clamp(70px,10vh,120px);max-width:1180px;margin:0 auto">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.38em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">Dinner · served 5pm till late</p>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,7vw,90px);line-height:1;margin:0 0 18px;color:#F4EEE3">The Menu</h1>
+      <p style="max-width:56ch;font-size:15.5px;line-height:1.8;color:#9C9285;margin:0 0 44px">Written each Tuesday against the boat list. Ask about the whole-fish special — it changes nightly and sells out by nine.</p>
+
+      <div role="tablist" aria-label="Menu categories" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;position:sticky;top:78px;background:rgba(14,12,11,.92);backdrop-filter:blur(10px);padding:12px 0;z-index:40">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+          <button type="button" role="tab" aria-selected="{{ c.selected }}" onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:38px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:#7E7568;text-transform:uppercase">
+        <span>V — vegan</span><span>GF — gluten free</span><span>◆ — spicy</span><span>◇ — raw</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px">
+        <sc-for list="{{ menuItems }}" as="m" hint-placeholder-count="6">
+          <article style="border:1px solid rgba(201,162,74,.14);background:#12100E;padding:26px;border-radius:2px;animation:sfRise .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s" style-hover="transform:translateY(-6px);box-shadow:0 22px 48px -24px rgba(198,82,42,.55);border-color:rgba(227,193,115,.4)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+              <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:23px;margin:0;color:#F4EEE3">{{ m.name }}</h2>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#C9A24A;white-space:nowrap">{{ m.price }}</span>
+            </div>
+            <p style="font-size:14px;line-height:1.7;color:#948A7C;margin:10px 0 0;text-wrap:pretty">{{ m.desc }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">
+              <sc-for list="{{ m.tags }}" as="t" hint-placeholder-count="2">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.16em;color:#C6864A;border:1px solid rgba(198,134,74,.4);padding:4px 8px;border-radius:2px">{{ t }}</span>
+              </sc-for>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+
+      <div style="margin-top:60px;padding:36px;border:1px solid rgba(201,162,74,.18);display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,32px);margin:0;color:#F4EEE3">Hungry now? The hearth is lit.</p>
+        <a href="#reservations" onClick="{{ goReserve }}" style="display:inline-flex;align-items:center;min-height:52px;padding:0 30px;background:#C6522A;color:#FFF3E4;font-size:12px;letter-spacing:.24em;text-transform:uppercase;transition:transform .28s" style-hover="transform:translateY(-3px)">Reserve a Table</a>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isReserve }}">
+    <div style="padding:clamp(120px,16vh,180px) clamp(18px,4vw,56px) clamp(70px,10vh,120px);max-width:780px;margin:0 auto">
+      <sc-if value="{{ notBooked }}">
+      <div>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.38em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">Reservations</p>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,6vw,74px);line-height:1;margin:0 0 40px;color:#F4EEE3">Book the hearth</h1>
+
+        <div style="display:flex;gap:10px;margin-bottom:12px">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+            <div style="flex:1"><div style="{{ s.bar }}"></div><p style="{{ s.text }}">{{ s.label }}</p></div>
+          </sc-for>
+        </div>
+
+        <div style="border:1px solid rgba(201,162,74,.16);background:#12100E;padding:clamp(22px,4vw,40px);margin-top:26px">
+          <sc-if value="{{ step1 }}">
+          <div style="animation:sfRise .45s cubic-bezier(.2,.8,.2,1) both">
+            <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:27px;margin:0 0 26px;color:#F4EEE3">When are you joining us?</h2>
+            <label for="rdate" style="display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin-bottom:10px">Date</label>
+            <input id="rdate" type="date" value="{{ form.date }}" onChange="{{ setDate }}" style="width:100%;min-height:52px;background:#0E0C0B;border:1px solid rgba(201,162,74,.24);color:#EDE6DA;padding:0 16px;font-size:15px;border-radius:2px;color-scheme:dark;margin-bottom:28px" />
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin:0 0 12px">Time</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:8px">
+              <sc-for list="{{ slots }}" as="t" hint-placeholder-count="8">
+                <button type="button" onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ step2 }}">
+          <div style="animation:sfRise .45s cubic-bezier(.2,.8,.2,1) both">
+            <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:27px;margin:0 0 26px;color:#F4EEE3">Who's at the table?</h2>
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin:0 0 12px">Party size</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:8px;margin-bottom:28px">
+              <sc-for list="{{ parties }}" as="p" hint-placeholder-count="8">
+                <button type="button" onClick="{{ p.onClick }}" style="{{ p.style }}">{{ p.label }}</button>
+              </sc-for>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+              <div>
+                <label for="rname" style="display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin-bottom:10px">Name</label>
+                <input id="rname" type="text" value="{{ form.name }}" onChange="{{ setName }}" placeholder="Full name" style="width:100%;min-height:52px;background:#0E0C0B;border:1px solid rgba(201,162,74,.24);color:#EDE6DA;padding:0 16px;font-size:15px;border-radius:2px" />
+              </div>
+              <div>
+                <label for="rmail" style="display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin-bottom:10px">Email</label>
+                <input id="rmail" type="email" value="{{ form.email }}" onChange="{{ setEmail }}" placeholder="you@example.com" style="width:100%;min-height:52px;background:#0E0C0B;border:1px solid rgba(201,162,74,.24);color:#EDE6DA;padding:0 16px;font-size:15px;border-radius:2px" />
+              </div>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ step3 }}">
+          <div style="animation:sfRise .45s cubic-bezier(.2,.8,.2,1) both">
+            <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:27px;margin:0 0 26px;color:#F4EEE3">Anything we should know?</h2>
+            <label for="rnotes" style="display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin-bottom:10px">Special requests</label>
+            <textarea id="rnotes" rows="5" value="{{ form.notes }}" onChange="{{ setNotes }}" placeholder="Allergies, celebrations, seating at the fire counter…" style="width:100%;background:#0E0C0B;border:1px solid rgba(201,162,74,.24);color:#EDE6DA;padding:16px;font-size:15px;border-radius:2px;resize:vertical"></textarea>
+            <div style="margin-top:26px;padding:20px;border:1px dashed rgba(201,162,74,.26);font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:#B0A596;line-height:2.1">
+              <div>DATE — {{ summary.date }}</div>
+              <div>TIME — {{ summary.time }}</div>
+              <div>PARTY — {{ summary.party }}</div>
+              <div>NAME — {{ summary.name }}</div>
+            </div>
+          </div>
+          </sc-if>
+
+          <sc-if value="{{ hasError }}">
+            <p role="alert" style="color:#E27A55;font-size:13.5px;margin:20px 0 0;animation:sfRise .3s both">{{ error }}</p>
+          </sc-if>
+
+          <div style="display:flex;gap:12px;margin-top:32px;flex-wrap:wrap">
+            <sc-if value="{{ canBack }}">
+              <button type="button" onClick="{{ back }}" style="min-height:52px;padding:0 26px;background:transparent;border:1px solid rgba(227,193,115,.35);color:#E3C173;font-size:12px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:transform .25s" style-hover="transform:translateY(-2px)">Back</button>
+            </sc-if>
+            <button type="button" onClick="{{ next }}" style="flex:1;min-width:180px;min-height:52px;padding:0 26px;background:#C6522A;border:none;color:#FFF3E4;font-size:12px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:transform .25s,background .3s" style-hover="transform:translateY(-2px);background:#D96034" style-active="transform:scale(.98)">{{ nextLabel }}</button>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ booked }}">
+      <div style="text-align:center;padding:clamp(30px,8vh,70px) 0;animation:sfRise .6s cubic-bezier(.2,.8,.2,1) both">
+        <div style="width:96px;height:96px;margin:0 auto 32px;border-radius:50%;border:1px solid rgba(227,193,115,.5);display:flex;align-items:center;justify-content:center;animation:sfPop .7s cubic-bezier(.2,.9,.2,1) both">
+          <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path d="M11 22 L18 29 L31 14" fill="none" stroke="#E3C173" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="46" stroke-dashoffset="46" style="animation:sfDraw .6s ease .35s forwards"></path></svg>
+        </div>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,5.4vw,62px);margin:0 0 18px;color:#F4EEE3">Your table is held.</h1>
+        <p style="font-size:16px;line-height:1.8;color:#A79C8D;max-width:44ch;margin:0 auto 34px">We've sent a confirmation to {{ summary.email }}. The fire counter fills first — arrive ten minutes early for a glass of vermouth on us.</p>
+        <div style="display:inline-block;text-align:left;padding:24px 32px;border:1px solid rgba(201,162,74,.22);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:#C9A24A;line-height:2.2">
+          <div>{{ summary.date }} · {{ summary.time }}</div>
+          <div>{{ summary.party }} · {{ summary.name }}</div>
+        </div>
+        <div style="margin-top:40px">
+          <button type="button" onClick="{{ reset }}" style="min-height:50px;padding:0 28px;background:transparent;border:1px solid rgba(227,193,115,.35);color:#E3C173;font-size:12px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;border-radius:2px">Book another</button>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isGallery }}">
+    <div style="padding:clamp(120px,16vh,180px) clamp(18px,4vw,56px) clamp(70px,10vh,120px);max-width:1180px;margin:0 auto">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.38em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">Gallery</p>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,7vw,90px);line-height:1;margin:0 0 44px;color:#F4EEE3">The room &amp; the fire</h1>
+      <div style="columns:300px;column-gap:12px">
+        <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="9">
+          <button type="button" onClick="{{ g.onClick }}" aria-label="{{ g.alt }}" style="{{ g.style }}">
+            <img src="{{ g.img }}" srcset="{{ g.srcset }}" sizes="(max-width: 700px) 92vw, 300px" width="900" height="720" loading="lazy" decoding="async" alt="{{ g.alt }}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s" style-hover="transform:scale(1.06);filter:brightness(1.12)" />
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isContact }}">
+    <div style="padding:clamp(120px,16vh,180px) clamp(18px,4vw,56px) clamp(70px,10vh,120px);max-width:1180px;margin:0 auto">
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.38em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">Visit</p>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,7vw,90px);line-height:1;margin:0 0 46px;color:#F4EEE3">114 S Jackson St</h1>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,56px)">
+        <div>
+          <img src="images/terrace-md.jpg" srcset="images/terrace-sm.jpg 520w, images/terrace-md.jpg 900w, images/terrace.jpg 1600w" sizes="(max-width: 700px) 92vw, 560px" width="900" height="600" loading="lazy" decoding="async" alt="Sablefire's garden terrace at blue hour with string lights above stone tables" style="width:100%;height:clamp(200px,26vw,300px);object-fit:cover;display:block;border:1px solid rgba(201,162,74,.18);border-radius:2px;margin-bottom:22px" />
+          <div style="border:1px solid rgba(201,162,74,.18);overflow:hidden;border-radius:2px;filter:grayscale(.5) contrast(1.1) brightness(.85)">
+            <iframe title="Map showing Sablefire at 114 South Jackson Street, Pioneer Square, Seattle" src="https://www.openstreetmap.org/export/embed.html?bbox=-122.3395%2C47.5965%2C-122.3265%2C47.6025&amp;layer=mapnik&amp;marker=47.5995%2C-122.3331" style="width:100%;height:320px;border:0;display:block" loading="lazy"></iframe>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;margin-top:34px">
+            <div>
+              <h2 style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:#C6864A;text-transform:uppercase;margin:0 0 14px;font-weight:500">Hours</h2>
+              <p style="font-size:14.5px;line-height:2;color:#A79C8D;margin:0">Tue–Thu 5:00pm – 10:00pm<br />Fri–Sat 4:30pm – 11:30pm<br />Sunday 4:30pm – 9:00pm<br />Monday — hearth rests</p>
+            </div>
+            <div>
+              <h2 style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:#C6864A;text-transform:uppercase;margin:0 0 14px;font-weight:500">Reach us</h2>
+              <p style="font-size:14.5px;line-height:2;color:#A79C8D;margin:0"><a href="tel:+12065550142">+1 (206) 555-0142</a><br /><a href="mailto:hello@sablefire.com">hello@sablefire.com</a><br /><a href="https://instagram.com">Instagram</a> · <a href="https://wa.me/12065550142">WhatsApp</a></p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:29px;margin:0 0 24px;color:#F4EEE3">Send a note</h2>
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div>
+              <label for="cname" style="display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin-bottom:10px">Name</label>
+              <input id="cname" type="text" value="{{ contact.name }}" onChange="{{ setCName }}" style="{{ cnameStyle }}" />
+              <sc-if value="{{ cErr.name }}"><p role="alert" style="color:#E27A55;font-size:12.5px;margin:8px 0 0;animation:sfRise .3s both">{{ cErr.name }}</p></sc-if>
+            </div>
+            <div>
+              <label for="cmail" style="display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin-bottom:10px">Email</label>
+              <input id="cmail" type="email" value="{{ contact.email }}" onChange="{{ setCEmail }}" style="{{ cmailStyle }}" />
+              <sc-if value="{{ cErr.email }}"><p role="alert" style="color:#E27A55;font-size:12.5px;margin:8px 0 0;animation:sfRise .3s both">{{ cErr.email }}</p></sc-if>
+            </div>
+            <div>
+              <label for="cmsg" style="display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.24em;color:#9C9285;text-transform:uppercase;margin-bottom:10px">Message</label>
+              <textarea id="cmsg" rows="5" value="{{ contact.msg }}" onChange="{{ setCMsg }}" style="{{ cmsgStyle }}"></textarea>
+              <sc-if value="{{ cErr.msg }}"><p role="alert" style="color:#E27A55;font-size:12.5px;margin:8px 0 0;animation:sfRise .3s both">{{ cErr.msg }}</p></sc-if>
+            </div>
+            <button type="button" onClick="{{ sendContact }}" style="min-height:54px;background:#C6522A;border:none;color:#FFF3E4;font-size:12px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:transform .25s,background .3s" style-hover="transform:translateY(-2px);background:#D96034" style-active="transform:scale(.98)">{{ contactBtn }}</button>
+            <sc-if value="{{ contactSent }}">
+              <p style="color:#8FBF8A;font-size:13.5px;margin:0;animation:sfRise .4s both">Thank you — we reply within one service.</p>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+  </main>
+
+  <footer style="border-top:1px solid rgba(201,162,74,.14);padding:clamp(48px,7vh,80px) clamp(18px,4vw,56px) 120px;background:#0B0A09">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px">
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:28px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px;color:#EDE6DA">Sablefire</p>
+        <p style="font-size:13.5px;line-height:1.9;color:#7E7568;margin:0">Wood-fired Mediterranean<br />Pioneer Square, Seattle</p>
+      </div>
+      <div>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">Visit</p>
+        <p style="font-size:13.5px;line-height:1.9;color:#7E7568;margin:0">114 S Jackson St<br />Seattle, WA 98104<br /><a href="tel:+12065550142">+1 (206) 555-0142</a></p>
+      </div>
+      <div>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">Pages</p>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px">
+          <a href="#menu" onClick="{{ goMenu }}">Menu</a>
+          <a href="#reservations" onClick="{{ goReserve }}">Reservations</a>
+          <a href="#gallery" onClick="{{ goGallery }}">Gallery</a>
+          <a href="#contact" onClick="{{ goContact }}">Visit &amp; Contact</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:#C6864A;text-transform:uppercase;margin:0 0 14px">Hours</p>
+        <p style="font-size:13.5px;line-height:1.9;color:#7E7568;margin:0">Tue–Thu 5–10pm<br />Fri–Sat 4:30–11:30pm<br />Sun 4:30–9pm</p>
+      </div>
+    </div>
+    <p style="max-width:1180px;margin:48px auto 0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:#4E4840;text-transform:uppercase">© 2026 Sablefire — all fire, no gas</p>
+  </footer>
+
+  <div style="position:fixed;right:clamp(14px,2.5vw,28px);bottom:clamp(14px,2.5vw,28px);z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+    <a href="https://wa.me/12065550142" aria-label="Message Sablefire on WhatsApp" style="width:52px;height:52px;border-radius:50%;background:#12100E;border:1px solid rgba(201,162,74,.3);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;color:#E3C173;transition:transform .3s cubic-bezier(.2,.8,.2,1)" style-hover="transform:scale(1.08)">CHAT</a>
+    <a href="tel:+12065550142" aria-label="Call Sablefire" style="width:52px;height:52px;border-radius:50%;background:#12100E;border:1px solid rgba(201,162,74,.3);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;color:#E3C173;transition:transform .3s cubic-bezier(.2,.8,.2,1)" style-hover="transform:scale(1.08)">CALL</a>
+    <a href="#reservations" onClick="{{ goReserve }}" style="display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:26px;background:#C6522A;color:#FFF3E4;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;animation:sfPulse 3.2s ease-in-out infinite;transition:transform .3s cubic-bezier(.2,.8,.2,1)" style-hover="transform:scale(1.06)">Reserve Now</a>
+  </div>
+
+  <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:200;background:rgba(8,7,6,.94);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:clamp(16px,5vw,60px);animation:sfFade .3s ease both;cursor:zoom-out">
+      <figure style="margin:0;max-width:920px;width:100%;animation:sfPop .45s cubic-bezier(.2,.9,.2,1) both">
+        <div role="img" aria-label="{{ lightbox.alt }}" style="{{ lightboxStyle }}"></div>
+        <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;color:#9C8B6A;margin-top:16px;text-transform:uppercase">{{ lightbox.alt }}</figcaption>
+      </figure>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const FEATURED = [
+  { name: "Fire-Grilled Bavette", desc: "Dry-aged 40 days over oak, rosemary, bone marrow butter.", price: "44", img: "images/steak-board-md.jpg", srcset: "images/steak-board-sm.jpg 520w, images/steak-board-md.jpg 900w, images/steak-board.jpg 1600w", alt: "Fire-grilled dry-aged bavette sliced on a wooden board with rosemary and garlic" },
+  { name: "Ember Lamb Loin", desc: "Hearth-roasted, celeriac cream, ash carrots, thyme jus.", price: "62", img: "images/plated-meat-md.jpg", srcset: "images/plated-meat-sm.jpg 520w, images/plated-meat-md.jpg 900w, images/plated-meat.jpg 1600w", alt: "Sliced ember-roasted lamb loin with celeriac purée and glazed carrots on a dark plate" },
+  { name: "Smoked Chocolate Fondant", desc: "Oak-smoked ganache, cocoa gelato, raspberry, sea salt.", price: "15", img: "images/dessert-md.jpg", srcset: "images/dessert-sm.jpg 520w, images/dessert-md.jpg 900w, images/dessert.jpg 1600w", alt: "Warm smoked chocolate fondant with cocoa gelato, raspberries and chocolate sauce" },
+  { name: "Sablefire Negroni", desc: "Fire-charred orange, Cocchi, oloroso barrel gin.", price: "17", img: "images/cocktail-bar-md.jpg", srcset: "images/cocktail-bar-sm.jpg 520w, images/cocktail-bar-md.jpg 900w, images/cocktail-bar.jpg 1600w", alt: "Bartender dusting spice over a Sablefire Negroni at the marble bar" }
+];
+
+const MENU = [
+  { cat: "starters", name: "Hearth Flatbread", price: "14", desc: "Weekly-milled flour, cultured butter, wild thyme, toasted sesame.", tags: ["V option"] },
+  { cat: "starters", name: "Ash-Baked Beetroot", price: "16", desc: "Whole beets buried in embers, whipped tahini, orange, mint.", tags: ["V", "GF"] },
+  { cat: "starters", name: "Grilled Octopus", price: "26", desc: "Charred tentacle, gigante beans, smoked paprika, lemon.", tags: ["GF"] },
+  { cat: "starters", name: "Kingfish Crudo", price: "24", desc: "Line-caught kingfish, blood orange, chilli oil, fennel pollen.", tags: ["GF", "◇", "◆"] },
+  { cat: "starters", name: "Fire-Roasted Carrots", price: "18", desc: "Ash-baked, harissa honey, pistachio dukkah, sheep's yoghurt.", tags: ["GF", "◆"] },
+  { cat: "starters", name: "Smoked Aubergine", price: "15", desc: "Blackened over oak, pomegranate, walnut, flat parsley.", tags: ["V", "GF"] },
+  { cat: "mains", name: "Whole Branzino", price: "48", desc: "Salt-crusted over madrona, charred lemon, sumac oil. Serves one generously.", tags: ["GF"] },
+  { cat: "mains", name: "Ember Lamb Shoulder", price: "62", desc: "Six hours over oak, pomegranate molasses, labneh, herb salad. For two.", tags: ["GF"] },
+  { cat: "mains", name: "Coal-Roast Chicken", price: "38", desc: "Brined two days, garlic confit, burnt lemon jus, hearth potatoes.", tags: ["GF"] },
+  { cat: "mains", name: "Fire-Grilled Bavette", price: "44", desc: "Dry-aged 40 days, bone marrow butter, black garlic, watercress.", tags: [] },
+  { cat: "mains", name: "Charred Cauliflower Steak", price: "29", desc: "Whole head, green harissa, almond cream, preserved lemon.", tags: ["V", "GF", "◆"] },
+  { cat: "mains", name: "Boat-List Whole Fish", price: "MP", desc: "Whatever came off the boat at Fishermen's Terminal this morning.", tags: ["GF"] },
+  { cat: "desserts", name: "Burnt Honey Custard", price: "13", desc: "Fire-caramelised honey, flaky salt, olive oil crumb.", tags: ["GF"] },
+  { cat: "desserts", name: "Ember-Roast Figs", price: "14", desc: "Split figs in the coals, bay leaf cream, toasted buckwheat.", tags: ["GF"] },
+  { cat: "desserts", name: "Olive Oil Cake", price: "12", desc: "Baked on the hearth stone, orange blossom, crème fraîche.", tags: [] },
+  { cat: "desserts", name: "Smoked Chocolate Tart", price: "15", desc: "Oak-smoked ganache, sea salt, sour cherry.", tags: ["V"] },
+  { cat: "drinks", name: "Sablefire Negroni", price: "17", desc: "Fire-charred orange, Cocchi, oloroso barrel gin.", tags: [] },
+  { cat: "drinks", name: "Smoked Vermouth Spritz", price: "15", desc: "House vermouth, ember-kissed grapefruit, soda.", tags: ["V"] },
+  { cat: "drinks", name: "Assyrtiko, Santorini '23", price: "16 / 68", desc: "Volcanic, saline, cut for whole fish off the hearth.", tags: ["V"] },
+  { cat: "drinks", name: "Xinomavro, Naoussa '20", price: "18 / 76", desc: "Tomato leaf, dried rose, tannin enough for lamb.", tags: ["V"] },
+  { cat: "drinks", name: "Ember Old Fashioned", price: "18", desc: "Rye, burnt honey, oak-smoke rinse, orange oil.", tags: [] },
+  { cat: "drinks", name: "Cold Tea of the Fire", price: "8", desc: "Roasted barley, toasted rosemary, no alcohol.", tags: ["V", "GF"] }
+];
+
+const REVIEWS = [
+  { quote: "The whole branzino off the hearth is the best thing I have eaten in Seattle this year. Nothing arrived that the fire hadn't argued with first.", who: "Marisol Vega", src: "The Emerald Table" },
+  { quote: "A dining room that smells like a beach bonfire and behaves like a Michelin kitchen. The lamb shoulder is worth the two-week wait.", who: "Devon Achebe", src: "Regular since 2020" },
+  { quote: "We booked the fire counter for our anniversary. Noor sent out an extra flatbread and I have thought about it every week since.", who: "Priya Raman", src: "Google review" }
+];
+
+const GALLERY = [
+  { img: "images/dining-room-md.jpg", srcset: "images/dining-room-sm.jpg 520w, images/dining-room-md.jpg 900w, images/dining-room.jpg 1600w", full: "images/dining-room.jpg", alt: "The Sablefire dining room at dusk, candlelit tables under a lit olive tree", h: 300 },
+  { img: "images/steak-board-md.jpg", srcset: "images/steak-board-sm.jpg 520w, images/steak-board-md.jpg 900w, images/steak-board.jpg 1600w", alt: "Dry-aged bavette sliced on a board with rosemary, thyme and roasted garlic", h: 340 },
+  { img: "images/chef-plating-md.jpg", srcset: "images/chef-plating-sm.jpg 520w, images/chef-plating-md.jpg 900w, images/chef-plating.jpg 1600w", full: "images/chef-plating.jpg", alt: "Chef Noor Haddad finishing a hearth-roasted plate with micro herbs", h: 280 },
+  { img: "images/terrace-md.jpg", srcset: "images/terrace-sm.jpg 520w, images/terrace-md.jpg 900w, images/terrace.jpg 1600w", full: "images/terrace.jpg", alt: "The garden terrace at blue hour, string lights over stone tables", h: 260 },
+  { img: "images/plated-meat-md.jpg", srcset: "images/plated-meat-sm.jpg 520w, images/plated-meat-md.jpg 900w, images/plated-meat.jpg 1600w", alt: "Ember lamb loin plated with celeriac cream, ash carrots and thyme jus", h: 340 },
+  { img: "images/cocktail-bar-md.jpg", srcset: "images/cocktail-bar-sm.jpg 520w, images/cocktail-bar-md.jpg 900w, images/cocktail-bar.jpg 1600w", alt: "Bartender dusting spice over a Negroni at the marble bar", h: 300 },
+  { img: "images/dessert-md.jpg", srcset: "images/dessert-sm.jpg 520w, images/dessert-md.jpg 900w, images/dessert.jpg 1600w", alt: "Smoked chocolate fondant with cocoa gelato and raspberries", h: 280 },
+  { img: "images/terrace-md.jpg", srcset: "images/terrace-sm.jpg 520w, images/terrace-md.jpg 900w, images/terrace.jpg 1600w", full: "images/terrace.jpg", alt: "Terrace tables set for service beneath the fig tree", h: 240 },
+  { img: "images/dining-room-md.jpg", srcset: "images/dining-room-sm.jpg 520w, images/dining-room-md.jpg 900w, images/dining-room.jpg 1600w", full: "images/dining-room.jpg", alt: "Open pass and wine wall seen across the Sablefire dining room", h: 320 }
+];
+
+const IG = [
+  { img: "images/steak-board-md.jpg", srcset: "images/steak-board-sm.jpg 520w, images/steak-board-md.jpg 900w, images/steak-board.jpg 1600w", alt: "Dry-aged bavette resting on the board before slicing" },
+  { img: "images/cocktail-bar-md.jpg", srcset: "images/cocktail-bar-sm.jpg 520w, images/cocktail-bar-md.jpg 900w, images/cocktail-bar.jpg 1600w", alt: "A Negroni finished with charred orange at the bar" },
+  { img: "images/chef-plating-md.jpg", srcset: "images/chef-plating-sm.jpg 520w, images/chef-plating-md.jpg 900w, images/chef-plating.jpg 1600w", full: "images/chef-plating.jpg", alt: "Micro herbs going onto a hearth-roasted plate" },
+  { img: "images/dessert-md.jpg", srcset: "images/dessert-sm.jpg 520w, images/dessert-md.jpg 900w, images/dessert.jpg 1600w", alt: "Smoked chocolate fondant plated with raspberries" },
+  { img: "images/terrace-md.jpg", srcset: "images/terrace-sm.jpg 520w, images/terrace-md.jpg 900w, images/terrace.jpg 1600w", full: "images/terrace.jpg", alt: "String lights over the garden terrace at blue hour" },
+  { img: "images/plated-meat-md.jpg", srcset: "images/plated-meat-sm.jpg 520w, images/plated-meat-md.jpg 900w, images/plated-meat.jpg 1600w", alt: "Ember lamb loin plated with celeriac cream" }
+];
+
+const SLOTS = ["4:30", "5:00", "5:30", "6:00", "6:30", "7:00", "7:30", "8:00", "8:45", "9:15"];
+const ROUTES = { home: "home", menu: "menu", reservations: "reservations", gallery: "gallery", contact: "contact" };
+
+class Component extends DCLogic {
+  state = {
+    route: "home", drawer: false, cat: "starters", review: 0, vw: 1440,
+    step: 1, error: "", booked: false,
+    form: { date: "", time: "", party: "", name: "", email: "", notes: "" },
+    contact: { name: "", email: "", msg: "" }, cErr: {}, contactSent: false,
+    lightbox: null
+  };
+
+  navRef = React.createRef();
+  progressRef = React.createRef();
+  marqueeRef = React.createRef();
+  quoteRef = React.createRef();
+  emberRef = React.createRef();
+  pageRef = React.createRef();
+
+  componentDidMount() {
+    const r = (location.hash || "").replace("#", "");
+    if (ROUTES[r]) this.setState({ route: r });
+    this.onResize();
+    window.addEventListener("resize", this.onResize);
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    window.addEventListener("keydown", this.onKey);
+    this.onScroll();
+    this.observe();
+    this.startMarquee();
+    this.spawnEmbers();
+    this._pRoute = this.state.route; this._pReview = this.state.review;
+    this.reviewTimer = setInterval(() => this.setReview((this.state.review + 1) % REVIEWS.length), 6500);
+  }
+  componentDidUpdate() {
+    const prev = { route: this._pRoute, review: this._pReview };
+    this._pRoute = this.state.route; this._pReview = this.state.review;
+    if (prev.route !== undefined && prev.route !== this.state.route) {
+      window.scrollTo(0, 0);
+      const el = this.pageRef.current;
+      if (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = "sfRise .5s cubic-bezier(.2,.8,.2,1) both"; }
+      requestAnimationFrame(() => { this.observe(); this.startMarquee(); this.spawnEmbers(); this.onScroll(); });
+    }
+    if (prev.review !== this.state.review && this.quoteRef.current)
+      this.quoteRef.current.style.transform = "translateX(" + (-100 * this.state.review) + "%)";
+  }
+  componentWillUnmount() {
+    window.removeEventListener("resize", this.onResize);
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("keydown", this.onKey);
+    clearInterval(this.reviewTimer);
+    cancelAnimationFrame(this.raf);
+    clearInterval(this.emberTimer);
+  }
+
+  onResize = () => this.setState({ vw: window.innerWidth });
+  onKey = (e) => { if (e.key === "Escape") this.setState({ lightbox: null, drawer: false }); };
+
+  onScroll = () => {
+    if (this._sTick) return;
+    this._sTick = true;
+    requestAnimationFrame(() => { this._sTick = false; this.paint(); });
+  };
+
+  paint = () => {
+    const y = window.scrollY || 0;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (this.progressRef.current) this.progressRef.current.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    const n = this.navRef.current;
+    if (n) {
+      const solid = y > 40;
+      n.style.background = solid ? "rgba(11,10,9,.92)" : "transparent";
+      n.style.backdropFilter = solid ? "blur(14px)" : "none";
+      n.style.borderBottomColor = solid ? "rgba(201,162,74,.16)" : "transparent";
+      n.style.paddingTop = solid ? "12px" : "18px";
+      n.style.paddingBottom = solid ? "12px" : "18px";
+    }
+  };
+
+  observe() {
+    if (this.io) this.io.disconnect();
+    const els = Array.from(document.querySelectorAll("[data-reveal]"));
+    const show = (el) => { el.style.opacity = "1"; el.style.transform = "none"; };
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { show(e.target); this.io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => this.io.observe(el));
+    clearTimeout(this.safety);
+    this.safety = setTimeout(() => els.forEach(show), 2500);
+  }
+
+  startMarquee() {
+    cancelAnimationFrame(this.raf);
+    if (this.state.route !== "home") return;
+    this.mx = 0; this.paused = false;
+    const tick = () => {
+      const el = this.marqueeRef.current;
+      if (el) {
+        if (!this.paused && !document.hidden) {
+          this.mx -= 0.55;
+          const half = el.scrollWidth / 2;
+          if (half && -this.mx >= half) this.mx += half;
+          el.style.transform = "translateX(" + this.mx + "px)";
+        }
+        this.raf = requestAnimationFrame(tick);
+      }
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  pauseMarquee = () => { this.paused = true; };
+  resumeMarquee = () => { this.paused = false; };
+
+  spawnEmbers() {
+    clearInterval(this.emberTimer);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (this.state.route !== "home") return;
+    this.emberTimer = setInterval(() => {
+      if (document.hidden) return;
+      const host = this.emberRef.current;
+      if (!host) return;
+      if (host.childElementCount > 26) return;
+      const s = document.createElement("span");
+      const size = 2 + Math.random() * 3;
+      s.style.cssText = "position:absolute;bottom:-10px;left:" + (10 + Math.random() * 80) + "%;width:" + size + "px;height:" + size + "px;border-radius:50%;background:" + (Math.random() > .5 ? "#E3C173" : "#C6522A") + ";filter:blur(.5px);animation:sfEmber " + (4 + Math.random() * 4) + "s linear forwards";
+      host.appendChild(s);
+      setTimeout(() => s.remove(), 8500);
+    }, 420);
+  }
+
+  go = (route) => (e) => { if (e) e.preventDefault(); history.replaceState(null, "", "#" + route); this.setState({ route, drawer: false }); };
+  setReview = (i) => this.setState({ review: i });
+
+  fmtDate(d) {
+    if (!d) return "—";
+    const dt = new Date(d + "T12:00:00");
+    return dt.toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric" });
+  }
+
+  next = () => {
+    const { step, form } = this.state;
+    if (step === 1) {
+      if (!form.date || !form.time) return this.setState({ error: "Pick a date and a time slot to continue." });
+      return this.setState({ step: 2, error: "" });
+    }
+    if (step === 2) {
+      if (!form.party) return this.setState({ error: "How many are joining?" });
+      if (!form.name.trim()) return this.setState({ error: "We need a name for the table." });
+      if (!/^\S+@\S+\.\S+$/.test(form.email)) return this.setState({ error: "That email doesn't look right." });
+      return this.setState({ step: 3, error: "" });
+    }
+    this.setState({ booked: true, error: "" });
+  };
+  back = () => this.setState({ step: Math.max(1, this.state.step - 1), error: "" });
+  reset = () => this.setState({ booked: false, step: 1, error: "", form: { date: "", time: "", party: "", name: "", email: "", notes: "" } });
+  setF = (k) => (e) => this.setState({ form: Object.assign({}, this.state.form, { [k]: e.target.value }) });
+  setC = (k) => (e) => this.setState({ contact: Object.assign({}, this.state.contact, { [k]: e.target.value }), cErr: Object.assign({}, this.state.cErr, { [k]: "" }) });
+
+  sendContact = () => {
+    const c = this.state.contact, cErr = {};
+    if (!c.name.trim()) cErr.name = "Please tell us your name.";
+    if (!/^\S+@\S+\.\S+$/.test(c.email)) cErr.email = "Enter a valid email so we can reply.";
+    if (c.msg.trim().length < 8) cErr.msg = "A little more detail, please.";
+    if (Object.keys(cErr).length) return this.setState({ cErr, contactSent: false });
+    this.setState({ cErr: {}, contactSent: true, contact: { name: "", email: "", msg: "" } });
+  };
+
+  field(err) {
+    return { width: "100%", minHeight: "52px", background: "#0E0C0B", border: "1px solid " + (err ? "#C6522A" : "rgba(201,162,74,.24)"), color: "#EDE6DA", padding: "14px 16px", fontSize: "15px", borderRadius: "2px", fontFamily: "'Jost',sans-serif", transition: "border-color .3s" };
+  }
+  chip(active) {
+    return { minHeight: "48px", padding: "0 14px", background: active ? "#C6522A" : "transparent", border: "1px solid " + (active ? "#C6522A" : "rgba(201,162,74,.24)"), color: active ? "#FFF3E4" : "#C9C0B2", fontFamily: "'IBM Plex Mono',monospace", fontSize: "12px", letterSpacing: ".08em", cursor: "pointer", borderRadius: "2px", transition: "all .3s cubic-bezier(.2,.8,.2,1)" };
+  }
+
+  renderVals() {
+    const s = this.state, mob = s.vw < 900;
+    const items = MENU.filter((m) => m.cat === s.cat || s.cat === "all");
+    return {
+      navRef: this.navRef, progressRef: this.progressRef, marqueeRef: this.marqueeRef,
+      quoteRef: this.quoteRef, emberRef: this.emberRef, pageRef: this.pageRef,
+      deskNav: mob ? "none" : "flex", mobNav: mob ? "flex" : "none",
+      goHome: this.go("home"), goMenu: this.go("menu"), goReserve: this.go("reservations"),
+      goGallery: this.go("gallery"), goContact: this.go("contact"),
+      toggleDrawer: () => this.setState({ drawer: !s.drawer }),
+      drawerStyle: { position: "fixed", inset: 0, zIndex: 130, background: "#0B0A09", transform: s.drawer ? "translateX(0)" : "translateX(100%)", transition: "transform .5s cubic-bezier(.4,0,.2,1)", visibility: s.drawer ? "visible" : "hidden" },
+      isHome: s.route === "home", isMenu: s.route === "menu", isReserve: s.route === "reservations",
+      isGallery: s.route === "gallery", isContact: s.route === "contact",
+      featuredLoop: FEATURED.concat(FEATURED).map((d, i) => Object.assign({}, d, { price: "$" + d.price, key: i })),
+      reviews: REVIEWS,
+      reviewDots: REVIEWS.map((r, i) => ({
+        label: "Show review " + (i + 1), onClick: () => this.setReview(i),
+        style: { width: i === s.review ? "28px" : "8px", height: "8px", borderRadius: "4px", border: "none", padding: 0, cursor: "pointer", background: i === s.review ? "#E3C173" : "rgba(227,193,115,.28)", transition: "all .4s cubic-bezier(.2,.8,.2,1)" }
+      })),
+      igTiles: IG,
+      pauseMarquee: this.pauseMarquee, resumeMarquee: this.resumeMarquee,
+      cats: [["starters", "Starters"], ["mains", "Mains"], ["desserts", "Desserts"], ["drinks", "Drinks"], ["all", "Everything"]].map(([id, label]) => ({
+        label, selected: s.cat === id, onClick: () => this.setState({ cat: id }),
+        style: { minHeight: "46px", padding: "0 22px", background: s.cat === id ? "#E3C173" : "transparent", color: s.cat === id ? "#0E0C0B" : "#C9C0B2", border: "1px solid " + (s.cat === id ? "#E3C173" : "rgba(201,162,74,.24)"), fontSize: "11.5px", letterSpacing: ".2em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px", transition: "all .35s cubic-bezier(.2,.8,.2,1)" }
+      })),
+      menuItems: items.map((m, i) => Object.assign({}, m, { price: m.price === "MP" ? "MP" : "$" + m.price, key: s.cat + i })),
+      steps: [1, 2, 3].map((n) => ({
+        label: ["Date & time", "Guests", "Details"][n - 1],
+        bar: { height: "2px", background: s.step >= n ? "#C6522A" : "rgba(201,162,74,.2)", transition: "background .5s ease" },
+        text: { fontFamily: "'IBM Plex Mono',monospace", fontSize: "10px", letterSpacing: ".2em", textTransform: "uppercase", color: s.step >= n ? "#C6864A" : "#6E6558", margin: "10px 0 0", transition: "color .5s" }
+      })),
+      step1: s.step === 1, step2: s.step === 2, step3: s.step === 3,
+      canBack: s.step > 1, nextLabel: s.step === 3 ? "Confirm reservation" : "Continue",
+      hasError: !!s.error, error: s.error, booked: s.booked, notBooked: !s.booked,
+      form: s.form, setDate: this.setF("date"), setName: this.setF("name"), setEmail: this.setF("email"), setNotes: this.setF("notes"),
+      slots: SLOTS.map((t) => ({ label: t, onClick: () => this.setState({ form: Object.assign({}, s.form, { time: t }), error: "" }), style: this.chip(s.form.time === t) })),
+      parties: [1, 2, 3, 4, 5, 6, 7, "8+"].map((p) => ({ label: String(p), onClick: () => this.setState({ form: Object.assign({}, s.form, { party: String(p) }), error: "" }), style: this.chip(s.form.party === String(p)) })),
+      summary: { date: this.fmtDate(s.form.date), time: s.form.time ? s.form.time + "pm" : "—", party: (s.form.party || "—") + " guests", name: s.form.name || "—", email: s.form.email || "your inbox" },
+      next: this.next, back: this.back, reset: this.reset,
+      gallery: GALLERY.map((g, i) => ({
+        img: g.img, srcset: g.srcset, alt: g.alt,
+        onClick: () => this.setState({ lightbox: { alt: g.alt, full: g.full || g.img.replace("-md.jpg", ".jpg") } }),
+        style: { position: "relative", display: "block", width: "100%", height: g.h + "px", marginBottom: "12px", breakInside: "avoid", overflow: "hidden", border: "1px solid rgba(201,162,74,.14)", borderRadius: "2px", cursor: "zoom-in", padding: 0, backgroundColor: "#15100D", transition: "transform .5s cubic-bezier(.2,.8,.2,1),filter .4s", animation: "sfRise .5s cubic-bezier(.2,.8,.2,1) " + (i * 0.05) + "s both" }
+      })),
+      lightboxOpen: !!s.lightbox, lightbox: s.lightbox || { alt: "", full: "" },
+      lightboxStyle: { width: "100%", height: "76vh", backgroundImage: s.lightbox ? "url(" + s.lightbox.full + ")" : "none", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundColor: "#15100D", border: "1px solid rgba(201,162,74,.22)" },
+      closeLightbox: () => this.setState({ lightbox: null }),
+      contact: s.contact, cErr: s.cErr, contactSent: s.contactSent,
+      setCName: this.setC("name"), setCEmail: this.setC("email"), setCMsg: this.setC("msg"),
+      cnameStyle: this.field(s.cErr.name), cmailStyle: this.field(s.cErr.email),
+      cmsgStyle: Object.assign(this.field(s.cErr.msg), { resize: "vertical", minHeight: "120px" }),
+      sendContact: this.sendContact, contactBtn: s.contactSent ? "Sent" : "Send message"
+    };
+  }
+}
+</script>
+</body>
+</html>
