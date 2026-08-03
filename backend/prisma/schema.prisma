@@ -73,6 +73,16 @@ model AdminUser {
   @@map("admin_users")
 }
 
+model Customer {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("customers")
+}
+
 model Review {
   id           String   @id @default(cuid())
   customerName String   @map("customer_name")

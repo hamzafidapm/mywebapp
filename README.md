@@ -47,6 +47,7 @@ Visit `http://localhost:5173` for the public site and `http://localhost:5173/adm
 - **Contact** — messages saved to the database and emailed to the restaurant inbox, rate-limited per IP.
 - **Reviews** — customers submit reviews (pending by default); the home page carousel only shows admin-approved ones; admin can approve/unapprove.
 - **Admin dashboard** — JWT-protected `/admin`, tabs for reservations (confirm/cancel), menu (CRUD), reviews (approve), and contact messages (mark read).
+- **Customer accounts** — `POST /api/auth/signup`, `POST /api/auth/login`, `GET /api/auth/me` (JWT, `role: "customer"`). Separate from staff/admin auth (`role: "ADMIN"`/`"STAFF"`); the two token types are rejected on each other's routes. Not yet wired into the frontend UI.
 
 ## Deploying
 

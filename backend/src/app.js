@@ -10,6 +10,7 @@ const adminContactRouter = require("./routes/adminContact");
 const reviewsRouter = require("./routes/reviews");
 const adminReviewsRouter = require("./routes/adminReviews");
 const adminAuthRouter = require("./routes/admin");
+const customerAuthRouter = require("./routes/auth");
 
 function createApp() {
   const app = express();
@@ -26,6 +27,7 @@ function createApp() {
   app.use("/api/reservations", reservationsRouter);
   app.use("/api/contact", contactRouter);
   app.use("/api/reviews", reviewsRouter);
+  app.use("/api/auth", customerAuthRouter);
 
   app.use("/api/admin", adminAuthRouter);
   app.use("/api/admin/menu", adminMenuRouter);
