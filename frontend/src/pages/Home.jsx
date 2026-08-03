@@ -74,8 +74,8 @@ export default function Home() {
       {/* HERO */}
       <section aria-labelledby="hero-title" style={{ position: "relative", minHeight: "100svh", display: "flex", alignItems: "flex-end", padding: "120px clamp(18px,4vw,56px) clamp(40px,6vh,72px)", overflow: "hidden" }}>
         <img
-          src="/images/dining-room-md.jpg"
-          srcSet="/images/dining-room-sm.jpg 520w, /images/dining-room-md.jpg 900w, /images/dining-room.jpg 1600w"
+          src="https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/dining-room-md.jpg"
+          srcSet="https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/dining-room-sm.jpg 520w, https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/dining-room-md.jpg 900w, https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/dining-room.jpg 1600w"
           sizes="100vw" width="1536" height="1024" fetchPriority="high" decoding="async"
           alt="The candlelit Sablefire dining room at dusk with the open hearth kitchen behind"
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 55%", animation: "sfFade 1.6s ease both" }}
@@ -135,7 +135,7 @@ export default function Home() {
       <Reveal style={{ padding: "clamp(70px,10vh,130px) clamp(18px,4vw,56px)", background: "#12100E" }} aria-labelledby="about-title">
         <div style={{ maxWidth: "1180px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: "clamp(32px,5vw,72px)", alignItems: "center" }}>
           <div style={{ aspectRatio: "4/5", borderRadius: "2px", overflow: "hidden", background: "#15100D", border: "1px solid rgba(201,162,74,.16)" }}>
-            <img src="/images/chef-plating-md.jpg" srcSet="/images/chef-plating-sm.jpg 520w, /images/chef-plating-md.jpg 900w, /images/chef-plating.jpg 1600w" sizes="(max-width: 700px) 92vw, 520px" width="900" height="720" loading="lazy" decoding="async" alt="Chef Noor Haddad finishing a hearth-roasted plate with micro herbs in the open kitchen" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "60% center", display: "block" }} />
+            <img src="https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/chef-plating-md.jpg" srcSet="https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/chef-plating-sm.jpg 520w, https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/chef-plating-md.jpg 900w, https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/chef-plating.jpg 1600w" sizes="(max-width: 700px) 92vw, 520px" width="900" height="720" loading="lazy" decoding="async" alt="Chef Noor Haddad finishing a hearth-roasted plate with micro herbs in the open kitchen" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "60% center", display: "block" }} />
           </div>
           <div>
             <p style={kicker}>02 — Our story</p>

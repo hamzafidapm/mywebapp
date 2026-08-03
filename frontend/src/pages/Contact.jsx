@@ -74,7 +74,7 @@ export default function Contact() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: "clamp(28px,4vw,56px)" }}>
         <div>
           <img
-            src="/images/terrace-md.jpg" srcSet="/images/terrace-sm.jpg 520w, /images/terrace-md.jpg 900w, /images/terrace.jpg 1600w"
+            src="https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/terrace-md.jpg" srcSet="https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/terrace-sm.jpg 520w, https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/terrace-md.jpg 900w, https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/terrace.jpg 1600w"
             sizes="(max-width: 700px) 92vw, 560px" width="900" height="600" loading="lazy" decoding="async"
             alt="Sablefire's garden terrace at blue hour with string lights above stone tables"
             style={{ width: "100%", height: "clamp(200px,26vw,300px)", objectFit: "cover", display: "block", border: "1px solid rgba(201,162,74,.18)", borderRadius: "2px", marginBottom: "22px" }}

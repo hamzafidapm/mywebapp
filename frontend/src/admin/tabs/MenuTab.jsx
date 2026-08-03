@@ -70,7 +70,7 @@ export default function MenuTab() {
         </div>
         <div>
           <label style={miniLabel}>Image URL</label>
-          <input value={form.imageUrl} onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))} placeholder="/images/…" style={inputStyle} />
+          <input value={form.imageUrl} onChange={(e) => setForm((f) => ({ ...f, imageUrl: e.target.value }))} placeholder="https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/…" style={inputStyle} />
         </div>
         <div>
           <label style={miniLabel}>Dietary tags (comma sep.)</label>
