@@ -1,13 +1,35 @@
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
-function getToken() {
-  return localStorage.getItem("sablefire_admin_token");
+// Some mobile browsers (private-mode Safari, in-app webviews) throw on localStorage
+// access instead of just failing, which would otherwise crash the whole app on load.
+function safeStorageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function safeStorageSet(key, value) {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch {
+    // ignore — auth just won't persist across reloads in this environment
+  }
 }
 
-async function request(path, { method = "GET", body, auth = false } = {}) {
+function getToken() {
+  return safeStorageGet("sablefire_admin_token");
+}
+
+function getCustomerToken() {
+  return safeStorageGet("sablefire_customer_token");
+}
+
+async function request(path, { method = "GET", body, auth = false, authAs = "admin" } = {}) {
   const headers = { "Content-Type": "application/json" };
   if (auth) {
-    const token = getToken();
+    const token = authAs === "customer" ? getCustomerToken() : getToken();
     if (token) headers.Authorization = `Bearer ${token}`;
   }
   const res = await fetch(`${BASE_URL}${path}`, {
@@ -40,8 +62,15 @@ export const api = {
   getReviews: () => request("/api/reviews"),
   submitReview: (payload) => request("/api/reviews", { method: "POST", body: payload }),
   getAvailability: (date) => request(`/api/reservations/availability?date=${encodeURIComponent(date)}`),
-  createReservation: (payload) => request("/api/reservations", { method: "POST", body: payload }),
+  createReservation: (payload) => request("/api/reservations", { method: "POST", body: payload, auth: true, authAs: "customer" }),
   submitContact: (payload) => request("/api/contact", { method: "POST", body: payload }),
+
+  customerSignup: (payload) => request("/api/auth/signup", { method: "POST", body: payload }),
+  customerLogin: (payload) => request("/api/auth/login", { method: "POST", body: payload }),
+  customerMe: () => request("/api/auth/me", { auth: true, authAs: "customer" }),
+  myReservations: () => request("/api/auth/reservations", { auth: true, authAs: "customer" }),
+  cancelMyReservation: (id) =>
+    request(`/api/auth/reservations/${id}/cancel`, { method: "PUT", auth: true, authAs: "customer" }),
 
   adminLogin: (payload) => request("/api/admin/login", { method: "POST", body: payload }),
   adminMe: () => request("/api/admin/me", { auth: true }),
@@ -63,8 +92,10 @@ export const api = {
   adminMarkMessageRead: (id) => request(`/api/admin/contact/${id}/read`, { method: "PUT", auth: true })
 };
 
-export { getToken };
+export { getToken, getCustomerToken };
 export function setToken(token) {
-  if (token) localStorage.setItem("sablefire_admin_token", token);
-  else localStorage.removeItem("sablefire_admin_token");
+  safeStorageSet("sablefire_admin_token", token);
+}
+export function setCustomerToken(token) {
+  safeStorageSet("sablefire_customer_token", token);
 }
