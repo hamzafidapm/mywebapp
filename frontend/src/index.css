@@ -14,6 +14,12 @@ input, textarea, select, button { font-family: inherit; }
 @keyframes sfShimmer { 0% { background-position: -420px 0; } 100% { background-position: 420px 0; } }
 @keyframes sfDraw { to { stroke-dashoffset: 0; } }
 @keyframes sfPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes sfSpin { to { transform: rotate(360deg); } }
+
+.sf-skeleton { background: linear-gradient(90deg, #15100D 0%, #1E1712 50%, #15100D 100%); background-size: 420px 100%; animation: sfShimmer 1.4s ease-in-out infinite; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-skeleton { animation: none; background: #18120F; }
+}
 
 .sf-navlink { transition: color .3s; }
 .sf-navlink:hover { color: #E3C173 !important; }

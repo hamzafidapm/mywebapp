@@ -43,7 +43,7 @@ export default function CustomerLogin() {
 
         {error && <p role="alert" style={{ color: "#E27A55", fontSize: "13px", margin: "0 0 18px" }}>{error}</p>}
 
-        <button type="submit" disabled={busy} className="sf-btn-primary" style={{ width: "100%", minHeight: "50px", background: "#C6522A", border: "none", color: "#FFF3E4", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", cursor: busy ? "wait" : "pointer", borderRadius: "2px" }}>
+        <button type="submit" disabled={busy} className="sf-btn-primary" style={{ width: "100%", minHeight: "50px", background: "#C6522A", border: "none", color: "#FFFFFF", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", cursor: busy ? "wait" : "pointer", borderRadius: "2px" }}>
           {busy ? "Signing in…" : "Sign in"}
         </button>
 

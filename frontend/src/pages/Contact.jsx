@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { api } from "../api";
+import Spinner from "../components/Spinner";
 
 function field(err) {
   return { width: "100%", minHeight: "52px", background: "#0E0C0B", border: `1px solid ${err ? "#C6522A" : "rgba(201,162,74,.24)"}`, color: "#EDE6DA", padding: "14px 16px", fontSize: "15px", borderRadius: "2px", transition: "border-color .3s" };
@@ -121,7 +122,8 @@ export default function Contact() {
               <textarea id="cmsg" rows={5} value={contact.msg} onChange={setC("msg")} style={{ ...field(cErr.msg), resize: "vertical", minHeight: "120px" }} />
               {cErr.msg && <p role="alert" style={{ color: "#E27A55", fontSize: "12.5px", margin: "8px 0 0", animation: "sfRise .3s both" }}>{cErr.msg}</p>}
             </div>
-            <button type="button" onClick={sendContact} disabled={sending} className="sf-btn-primary" style={{ minHeight: "54px", background: "#C6522A", border: "none", color: "#FFF3E4", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", cursor: sending ? "wait" : "pointer", borderRadius: "2px" }}>
+            <button type="button" onClick={sendContact} disabled={sending} aria-busy={sending} className="sf-btn-primary" style={{ minHeight: "54px", background: "#C6522A", border: "none", color: "#FFFFFF", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", cursor: sending ? "wait" : "pointer", borderRadius: "2px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
+              {sending && <Spinner size={14} />}
               {sending ? "Sending…" : contactSent ? "Sent" : "Send message"}
             </button>
             {contactSent && <p style={{ color: "#8FBF8A", fontSize: "13.5px", margin: 0, animation: "sfRise .4s both" }}>Thank you — we reply within one service.</p>}
@@ -144,7 +146,8 @@ export default function Contact() {
               <textarea id="revmsg" rows={4} value={review.comment} onChange={(e) => setReview((r) => ({ ...r, comment: e.target.value }))} style={{ ...field(false), resize: "vertical", minHeight: "96px" }} />
             </div>
             {rErr && <p role="alert" style={{ color: "#E27A55", fontSize: "12.5px", margin: 0 }}>{rErr}</p>}
-            <button type="button" onClick={sendReview} disabled={reviewSending} className="sf-btn-outline" style={{ minHeight: "50px", background: "transparent", border: "1px solid rgba(227,193,115,.42)", color: "#E3C173", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: reviewSending ? "wait" : "pointer", borderRadius: "2px" }}>
+            <button type="button" onClick={sendReview} disabled={reviewSending} aria-busy={reviewSending} className="sf-btn-outline" style={{ minHeight: "50px", background: "transparent", border: "1px solid rgba(227,193,115,.42)", color: "#E3C173", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: reviewSending ? "wait" : "pointer", borderRadius: "2px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
+              {reviewSending && <Spinner size={14} />}
               {reviewSending ? "Sending…" : reviewSent ? "Submitted" : "Submit review"}
             </button>
             {reviewSent && <p style={{ color: "#8FBF8A", fontSize: "13.5px", margin: 0, animation: "sfRise .4s both" }}>Thanks — your review is awaiting approval.</p>}

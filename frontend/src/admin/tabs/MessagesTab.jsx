@@ -30,7 +30,7 @@ export default function MessagesTab() {
           {!m.isRead && <button onClick={() => markRead(m.id)} style={ghostBtn}>Mark read</button>}
         </div>
       ))}
-      {rows.length === 0 && <p style={{ color: "#7E7568" }}>No messages yet.</p>}
+      {rows.length === 0 && <p style={{ color: "#8B8073" }}>No messages yet.</p>}
     </div>
   );
 }

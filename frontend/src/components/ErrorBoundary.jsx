@@ -25,7 +25,7 @@ export default class ErrorBoundary extends Component {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            style={{ minHeight: "48px", padding: "0 28px", background: "#C6522A", border: "none", color: "#FFF3E4", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" }}
+            style={{ minHeight: "48px", padding: "0 28px", background: "#C6522A", border: "none", color: "#FFFFFF", fontSize: "12px", letterSpacing: ".2em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" }}
           >
             Reload
           </button>

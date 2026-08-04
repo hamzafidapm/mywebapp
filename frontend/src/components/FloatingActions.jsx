@@ -22,7 +22,7 @@ export default function FloatingActions() {
       <Link
         to="/reservations"
         className="sf-fab"
-        style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 24px", borderRadius: "26px", background: "#C6522A", color: "#FFF3E4", fontSize: "11.5px", letterSpacing: ".22em", textTransform: "uppercase", animation: "sfPulse 3.2s ease-in-out infinite" }}
+        style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 24px", borderRadius: "26px", background: "#C6522A", color: "#FFFFFF", fontSize: "11.5px", letterSpacing: ".22em", textTransform: "uppercase", animation: "sfPulse 3.2s ease-in-out infinite" }}
       >
         Reserve Now
       </Link>

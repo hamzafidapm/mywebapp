@@ -2,10 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { api } from "../api";
 import { SLOTS, PARTY_SIZES } from "../data/reservations";
+import Spinner from "../components/Spinner";
 
 function todayISO() {
   const d = new Date();
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+function fmtDate(d) {
+  return new Date(d).toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric" });
 }
 
 function field(err) {
@@ -14,7 +19,7 @@ function field(err) {
 function chip(active, disabled) {
   return {
     minHeight: "48px", padding: "0 14px", background: active ? "#C6522A" : "transparent",
-    border: `1px solid ${active ? "#C6522A" : "rgba(201,162,74,.24)"}`, color: disabled ? "#5A544A" : active ? "#FFF3E4" : "#C9C0B2",
+    border: `1px solid ${active ? "#C6522A" : "rgba(201,162,74,.24)"}`, color: disabled ? "#5A544A" : active ? "#FFFFFF" : "#C9C0B2",
     fontFamily: "'IBM Plex Mono',monospace", fontSize: "12px", letterSpacing: ".08em", cursor: disabled ? "not-allowed" : "pointer",
     borderRadius: "2px", transition: "all .3s cubic-bezier(.2,.8,.2,1)", opacity: disabled ? 0.45 : 1
   };
@@ -23,7 +28,111 @@ function chip(active, disabled) {
 const label = { display: "block", fontFamily: "'IBM Plex Mono',monospace", fontSize: "10px", letterSpacing: ".24em", color: "#9C9285", textTransform: "uppercase", marginBottom: "10px" };
 const h2Style = { fontFamily: "'Cormorant Garamond',serif", fontWeight: 400, fontSize: "27px", margin: "0 0 26px", color: "#F4EEE3" };
 
+function ManageReservation({ onBackToBooking }) {
+  const [refId, setRefId] = useState("");
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState("idle"); // idle | looking | found | notfound | cancelling | cancelled
+  const [reservation, setReservation] = useState(null);
+  const [error, setError] = useState("");
+
+  const lookup = async (e) => {
+    e.preventDefault();
+    if (!refId.trim() || !email.trim()) return setError("Enter both your confirmation number and email.");
+    setStatus("looking");
+    setError("");
+    try {
+      const { reservation: found } = await api.lookupReservation(refId.trim(), email.trim());
+      setReservation(found);
+      setStatus("found");
+    } catch (err) {
+      setError(err.message || "We couldn't find that reservation.");
+      setStatus("notfound");
+    }
+  };
+
+  const cancel = async () => {
+    setStatus("cancelling");
+    setError("");
+    try {
+      const { reservation: updated } = await api.cancelReservationByReference(reservation.id, email.trim());
+      setReservation(updated);
+      setStatus("cancelled");
+    } catch (err) {
+      setError(err.message || "Couldn't cancel that reservation — please try again.");
+      setStatus("found");
+    }
+  };
+
+  return (
+    <div>
+      <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "10px", letterSpacing: ".38em", color: "#C6864A", textTransform: "uppercase", margin: "0 0 14px" }}>Manage a reservation</p>
+      <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: 300, fontSize: "clamp(34px,5.4vw,58px)", lineHeight: 1, margin: "0 0 30px", color: "#F4EEE3" }}>Find your booking</h1>
+
+      <div style={{ border: "1px solid rgba(201,162,74,.16)", background: "#12100E", padding: "clamp(22px,4vw,40px)" }}>
+        {(status === "idle" || status === "looking" || status === "notfound") && (
+          <form onSubmit={lookup}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: "14px", marginBottom: "20px" }}>
+              <div>
+                <label htmlFor="mref" style={label}>Confirmation number</label>
+                <input id="mref" type="text" autoComplete="off" value={refId} onChange={(e) => setRefId(e.target.value)} placeholder="e.g. cmg7x..." style={field(false)} required />
+              </div>
+              <div>
+                <label htmlFor="memail" style={label}>Email used to book</label>
+                <input id="memail" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" style={field(false)} required />
+              </div>
+            </div>
+            {error && <p role="alert" style={{ color: "#E27A55", fontSize: "13.5px", margin: "0 0 20px" }}>{error}</p>}
+            <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+              <button type="button" onClick={onBackToBooking} className="sf-ghost-btn" style={{ minHeight: "52px", padding: "0 26px", background: "transparent", border: "1px solid rgba(227,193,115,.35)", color: "#E3C173", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" }}>Back to booking</button>
+              <button type="submit" disabled={status === "looking"} aria-busy={status === "looking"} className="sf-btn-primary" style={{ flex: 1, minWidth: "160px", minHeight: "52px", padding: "0 26px", background: "#C6522A", border: "none", color: "#FFFFFF", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: status === "looking" ? "wait" : "pointer", borderRadius: "2px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
+                {status === "looking" && <Spinner size={14} />}
+                {status === "looking" ? "Searching…" : "Find reservation"}
+              </button>
+            </div>
+          </form>
+        )}
+
+        {(status === "found" || status === "cancelling") && reservation && (
+          <div style={{ animation: "sfRise .4s cubic-bezier(.2,.8,.2,1) both" }}>
+            <h2 style={h2Style}>Here's what we have</h2>
+            <div style={{ padding: "20px", border: "1px dashed rgba(201,162,74,.26)", fontFamily: "'IBM Plex Mono',monospace", fontSize: "12px", letterSpacing: ".1em", color: "#C9A24A", lineHeight: 2.2, marginBottom: "24px" }}>
+              <div>DATE — {fmtDate(reservation.date)} · {reservation.timeSlot}pm</div>
+              <div>PARTY — {reservation.partySize} guests</div>
+              <div>NAME — {reservation.customerName}</div>
+              <div>STATUS — {reservation.status}</div>
+            </div>
+            {reservation.status === "CANCELLED" ? (
+              <p style={{ color: "#8B8073", fontSize: "14px" }}>This reservation is already cancelled.</p>
+            ) : (
+              <>
+                <p style={{ fontSize: "14px", color: "#A79C8D", margin: "0 0 20px" }}>Cancelling can't be undone. We'll release your table for that slot.</p>
+                {error && <p role="alert" style={{ color: "#E27A55", fontSize: "13.5px", margin: "0 0 20px" }}>{error}</p>}
+                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                  <button type="button" onClick={onBackToBooking} className="sf-ghost-btn" style={{ minHeight: "52px", padding: "0 26px", background: "transparent", border: "1px solid rgba(227,193,115,.35)", color: "#E3C173", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" }}>Never mind</button>
+                  <button type="button" onClick={cancel} disabled={status === "cancelling"} aria-busy={status === "cancelling"} style={{ flex: 1, minWidth: "160px", minHeight: "52px", padding: "0 26px", background: "transparent", border: "1px solid #C6522A", color: "#E27A55", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: status === "cancelling" ? "wait" : "pointer", borderRadius: "2px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
+                    {status === "cancelling" && <Spinner size={14} />}
+                    {status === "cancelling" ? "Cancelling…" : "Cancel this reservation"}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {status === "cancelled" && (
+          <div style={{ textAlign: "center", animation: "sfRise .4s cubic-bezier(.2,.8,.2,1) both" }}>
+            <h2 style={h2Style}>Reservation cancelled.</h2>
+            <p style={{ fontSize: "14px", color: "#A79C8D", margin: "0 0 24px" }}>Your table for {fmtDate(reservation.date)} at {reservation.timeSlot}pm has been released.</p>
+            <button type="button" onClick={onBackToBooking} className="sf-ghost-btn" style={{ minHeight: "50px", padding: "0 28px", background: "transparent", border: "1px solid rgba(227,193,115,.35)", color: "#E3C173", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" }}>Book a new table</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Reservations() {
+  const [mode, setMode] = useState("book"); // book | manage
   const [step, setStep] = useState(1);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -105,9 +214,14 @@ export default function Reservations() {
         <link rel="canonical" href="https://sablefire.com/reservations" />
       </Helmet>
 
-      {!booked ? (
+      {mode === "manage" ? (
+        <ManageReservation onBackToBooking={() => setMode("book")} />
+      ) : !booked ? (
         <div>
-          <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "10px", letterSpacing: ".38em", color: "#C6864A", textTransform: "uppercase", margin: "0 0 14px" }}>Reservations</p>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "12px", marginBottom: "14px" }}>
+            <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "10px", letterSpacing: ".38em", color: "#C6864A", textTransform: "uppercase", margin: 0 }}>Reservations</p>
+            <button type="button" onClick={() => setMode("manage")} style={{ background: "none", border: "none", padding: 0, color: "#E3C173", fontSize: "12.5px", textDecoration: "underline", cursor: "pointer" }}>Already booked? Manage or cancel</button>
+          </div>
           <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: 300, fontSize: "clamp(38px,6vw,74px)", lineHeight: 1, margin: "0 0 40px", color: "#F4EEE3" }}>Book the hearth</h1>
 
           <div style={{ display: "flex", gap: "10px", marginBottom: "12px" }}>
@@ -116,7 +230,7 @@ export default function Reservations() {
               return (
                 <div key={lab} style={{ flex: 1 }}>
                   <div style={{ height: "2px", background: step >= n ? "#C6522A" : "rgba(201,162,74,.2)", transition: "background .5s ease" }} />
-                  <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "10px", letterSpacing: ".2em", textTransform: "uppercase", color: step >= n ? "#C6864A" : "#6E6558", margin: "10px 0 0", transition: "color .5s" }}>{lab}</p>
+                  <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "10px", letterSpacing: ".2em", textTransform: "uppercase", color: step >= n ? "#C6864A" : "#8B8073", margin: "10px 0 0", transition: "color .5s" }}>{lab}</p>
                 </div>
               );
             })}
@@ -128,13 +242,13 @@ export default function Reservations() {
                 <h2 style={h2Style}>When are you joining us?</h2>
                 <label htmlFor="rdate" style={label}>Date</label>
                 <input id="rdate" type="date" min={todayISO()} value={form.date} onChange={setF("date")} style={{ ...field(false), colorScheme: "dark", marginBottom: "28px" }} />
-                <p style={label}>Time</p>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(94px,1fr))", gap: "8px" }}>
+                <p id="rtime-label" style={label}>Time</p>
+                <div role="group" aria-labelledby="rtime-label" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(94px,1fr))", gap: "8px" }}>
                   {SLOTS.map((t) => {
                     const meta = slotMeta[t];
                     const full = meta?.full;
                     return (
-                      <button key={t} type="button" disabled={full} onClick={() => { setForm((f) => ({ ...f, time: t })); setError(""); }} style={chip(form.time === t, full)}>
+                      <button key={t} type="button" disabled={full} aria-pressed={form.time === t} aria-label={full ? `${t} pm — fully booked` : `${t} pm`} onClick={() => { setForm((f) => ({ ...f, time: t })); setError(""); }} style={chip(form.time === t, full)}>
                         {t}{full ? " · full" : ""}
                       </button>
                     );
@@ -146,10 +260,10 @@ export default function Reservations() {
             {step === 2 && (
               <div style={{ animation: "sfRise .45s cubic-bezier(.2,.8,.2,1) both" }}>
                 <h2 style={h2Style}>Who's at the table?</h2>
-                <p style={label}>Party size</p>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(60px,1fr))", gap: "8px", marginBottom: "28px" }}>
+                <p id="rparty-label" style={label}>Party size</p>
+                <div role="group" aria-labelledby="rparty-label" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(60px,1fr))", gap: "8px", marginBottom: "28px" }}>
                   {PARTY_SIZES.map((p) => (
-                    <button key={p} type="button" onClick={() => { setForm((f) => ({ ...f, party: String(p) })); setError(""); }} style={chip(form.party === String(p))}>
+                    <button key={p} type="button" aria-pressed={form.party === String(p)} aria-label={p === 8 ? "8 or more guests" : `${p} guests`} onClick={() => { setForm((f) => ({ ...f, party: String(p) })); setError(""); }} style={chip(form.party === String(p))}>
                       {p === 8 ? "8+" : p}
                     </button>
                   ))}
@@ -191,7 +305,10 @@ export default function Reservations() {
               {step > 1 && (
                 <button type="button" onClick={back} className="sf-ghost-btn" style={{ minHeight: "52px", padding: "0 26px", background: "transparent", border: "1px solid rgba(227,193,115,.35)", color: "#E3C173", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" }}>Back</button>
               )}
-              <button type="button" onClick={next} disabled={submitting} className="sf-btn-primary" style={{ flex: 1, minWidth: "180px", minHeight: "52px", padding: "0 26px", background: "#C6522A", border: "none", color: "#FFF3E4", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: submitting ? "wait" : "pointer", borderRadius: "2px" }}>{nextLabel}</button>
+              <button type="button" onClick={next} disabled={submitting} aria-busy={submitting} className="sf-btn-primary" style={{ flex: 1, minWidth: "180px", minHeight: "52px", padding: "0 26px", background: "#C6522A", border: "none", color: "#FFFFFF", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: submitting ? "wait" : "pointer", borderRadius: "2px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
+                {submitting && <Spinner size={14} />}
+                {nextLabel}
+              </button>
             </div>
           </div>
         </div>
@@ -203,10 +320,15 @@ export default function Reservations() {
           <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: 300, fontSize: "clamp(34px,5.4vw,62px)", margin: "0 0 18px", color: "#F4EEE3" }}>Your table is held.</h1>
           <p style={{ fontSize: "16px", lineHeight: 1.8, color: "#A79C8D", maxWidth: "44ch", margin: "0 auto 34px" }}>We've sent a confirmation to {booked.email}. The fire counter fills first — arrive ten minutes early for a glass of vermouth on us.</p>
           <div style={{ display: "inline-block", textAlign: "left", padding: "24px 32px", border: "1px solid rgba(201,162,74,.22)", fontFamily: "'IBM Plex Mono',monospace", fontSize: "12px", letterSpacing: ".1em", color: "#C9A24A", lineHeight: 2.2 }}>
-            <div>{new Date(booked.date).toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric" })} · {booked.timeSlot}pm</div>
+            <div>{fmtDate(booked.date)} · {booked.timeSlot}pm</div>
             <div>{booked.partySize} guests · {booked.customerName}</div>
           </div>
-          <div style={{ marginTop: "40px" }}>
+          <div style={{ marginTop: "28px", padding: "18px 24px", border: "1px dashed rgba(201,162,74,.3)", display: "inline-block" }}>
+            <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "9.5px", letterSpacing: ".24em", color: "#8B8073", textTransform: "uppercase", margin: "0 0 8px" }}>Confirmation number</p>
+            <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "15px", letterSpacing: ".04em", color: "#F4EEE3", margin: 0, wordBreak: "break-all" }}>{booked.id}</p>
+            <p style={{ fontSize: "12px", color: "#8B8073", margin: "10px 0 0" }}>Save this — you'll need it with your email to manage or cancel later.</p>
+          </div>
+          <div style={{ marginTop: "40px", display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
             <button type="button" onClick={reset} style={{ minHeight: "50px", padding: "0 28px", background: "transparent", border: "1px solid rgba(227,193,115,.35)", color: "#E3C173", fontSize: "12px", letterSpacing: ".22em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" }}>Book another</button>
           </div>
         </div>

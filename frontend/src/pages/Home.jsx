@@ -69,6 +69,33 @@ export default function Home() {
         <title>Sablefire | Wood-Fired Mediterranean Restaurant in Seattle</title>
         <meta name="description" content="Sablefire is a wood-fired Mediterranean restaurant in Seattle's Pioneer Square. Live-fire seafood, hearth breads, and a coastal wine list. Reserve a table tonight." />
         <link rel="canonical" href="https://sablefire.com/" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Restaurant",
+          name: "Sablefire",
+          image: "https://raw.githubusercontent.com/hamzafidapm/mywebapp/main/frontend/public/images/dining-room.jpg",
+          url: "https://sablefire.com/",
+          telephone: "+1-206-555-0142",
+          servesCuisine: "Mediterranean",
+          priceRange: "$$$",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "114 S Jackson St",
+            addressLocality: "Seattle",
+            addressRegion: "WA",
+            postalCode: "98104",
+            addressCountry: "US"
+          },
+          geo: { "@type": "GeoCoordinates", latitude: 47.5995, longitude: -122.3331 },
+          openingHoursSpecification: [
+            { "@type": "OpeningHoursSpecification", dayOfWeek: ["Tuesday", "Wednesday", "Thursday"], opens: "17:00", closes: "22:00" },
+            { "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday", "Saturday"], opens: "16:30", closes: "23:30" },
+            { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "16:30", closes: "21:00" }
+          ],
+          hasMenu: "https://sablefire.com/menu",
+          acceptsReservations: "True",
+          sameAs: ["https://instagram.com"]
+        })}</script>
       </Helmet>
 
       {/* HERO */}
@@ -95,11 +122,11 @@ export default function Home() {
             Mediterranean live-fire cooking on a single oak hearth — whole fish, hand-rolled flatbread, and coastal wine, four blocks from the water.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "14px", animation: "sfRise 1s cubic-bezier(.2,.8,.2,1) .86s both" }}>
-            <Link to="/reservations" className="sf-btn-primary" style={{ display: "inline-flex", alignItems: "center", minHeight: "56px", padding: "0 34px", background: "#C6522A", color: "#FFF3E4", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", borderRadius: "2px" }}>Reserve a Table</Link>
+            <Link to="/reservations" className="sf-btn-primary" style={{ display: "inline-flex", alignItems: "center", minHeight: "56px", padding: "0 34px", background: "#C6522A", color: "#FFFFFF", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", borderRadius: "2px" }}>Reserve a Table</Link>
             <Link to="/menu" className="sf-btn-outline" style={{ display: "inline-flex", alignItems: "center", minHeight: "56px", padding: "0 34px", border: "1px solid rgba(227,193,115,.42)", color: "#E3C173", fontSize: "12px", letterSpacing: ".24em", textTransform: "uppercase", borderRadius: "2px" }}>View Menu</Link>
           </div>
         </div>
-        <div aria-hidden="true" style={{ position: "absolute", left: "50%", bottom: "18px", transform: "translateX(-50%)", fontFamily: "'IBM Plex Mono',monospace", fontSize: "9px", letterSpacing: ".36em", color: "#6E6558", animation: "sfFade 1.4s ease 1.4s both" }}>SCROLL</div>
+        <div aria-hidden="true" style={{ position: "absolute", left: "50%", bottom: "18px", transform: "translateX(-50%)", fontFamily: "'IBM Plex Mono',monospace", fontSize: "9px", letterSpacing: ".36em", color: "#8B8073", animation: "sfFade 1.4s ease 1.4s both" }}>SCROLL</div>
       </section>
 
       {/* FEATURED */}
@@ -176,6 +203,19 @@ export default function Home() {
                 style={{ width: i === review ? "28px" : "8px", height: "8px", borderRadius: "4px", border: "none", padding: 0, cursor: "pointer", background: i === review ? "#E3C173" : "rgba(227,193,115,.28)", transition: "all .4s cubic-bezier(.2,.8,.2,1)" }}
               />
             ))}
+          </div>
+        </div>
+      </Reveal>
+
+      {/* AS SEEN IN — placeholder until real press mentions/logos are supplied */}
+      <Reveal style={{ padding: "0 0 clamp(60px,9vh,110px)" }} aria-labelledby="press-title">
+        <div style={{ maxWidth: "1180px", margin: "0 auto", padding: "0 clamp(18px,4vw,56px)", textAlign: "center" }}>
+          <p id="press-title" style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: "10px", letterSpacing: ".38em", color: "#8B8073", textTransform: "uppercase", margin: "0 0 26px" }}>As seen in</p>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "clamp(28px,5vw,64px)" }}>
+            {["Press mention", "Press mention", "Press mention", "Press mention"].map((placeholder, i) => (
+              <span key={i} aria-hidden="true" style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: "clamp(18px,2.2vw,26px)", color: "#5A544A", letterSpacing: ".02em" }}>{placeholder}</span>
+            ))}
+            <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0,0,0,0)" }}>Press logos coming soon</span>
           </div>
         </div>
       </Reveal>

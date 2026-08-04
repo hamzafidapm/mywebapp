@@ -50,7 +50,7 @@ export default function ReservationsTab() {
             <tr key={r.id} style={{ borderTop: "1px solid rgba(201,162,74,.12)" }}>
               <td style={{ padding: "10px" }}>{new Date(r.date).toLocaleDateString()}</td>
               <td style={{ padding: "10px" }}>{r.timeSlot}</td>
-              <td style={{ padding: "10px" }}>{r.customerName}<br /><span style={{ color: "#7E7568", fontSize: "12px" }}>{r.email}</span></td>
+              <td style={{ padding: "10px" }}>{r.customerName}<br /><span style={{ color: "#8B8073", fontSize: "12px" }}>{r.email}</span></td>
               <td style={{ padding: "10px" }}>{r.partySize}</td>
               <td style={{ padding: "10px", color: STATUS_COLOR[r.status] }}>{r.status}</td>
               <td style={{ padding: "10px", display: "flex", gap: "6px", flexWrap: "wrap" }}>
@@ -63,7 +63,7 @@ export default function ReservationsTab() {
               </td>
             </tr>
           ))}
-          {rows.length === 0 && <tr><td colSpan={6} style={{ padding: "20px", color: "#7E7568" }}>No reservations yet.</td></tr>}
+          {rows.length === 0 && <tr><td colSpan={6} style={{ padding: "20px", color: "#8B8073" }}>No reservations yet.</td></tr>}
         </tbody>
       </table>
     </div>

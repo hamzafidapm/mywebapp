@@ -39,7 +39,7 @@ export default function ReviewsTab() {
           </div>
         </div>
       ))}
-      {rows.length === 0 && <p style={{ color: "#7E7568" }}>No reviews yet.</p>}
+      {rows.length === 0 && <p style={{ color: "#8B8073" }}>No reviews yet.</p>}
     </div>
   );
 }

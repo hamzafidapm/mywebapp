@@ -63,6 +63,10 @@ export const api = {
   submitReview: (payload) => request("/api/reviews", { method: "POST", body: payload }),
   getAvailability: (date) => request(`/api/reservations/availability?date=${encodeURIComponent(date)}`),
   createReservation: (payload) => request("/api/reservations", { method: "POST", body: payload, auth: true, authAs: "customer" }),
+  lookupReservation: (id, email) =>
+    request(`/api/reservations/lookup?id=${encodeURIComponent(id)}&email=${encodeURIComponent(email)}`),
+  cancelReservationByReference: (id, email) =>
+    request(`/api/reservations/${encodeURIComponent(id)}/cancel`, { method: "PUT", body: { email } }),
   submitContact: (payload) => request("/api/contact", { method: "POST", body: payload }),
 
   customerSignup: (payload) => request("/api/auth/signup", { method: "POST", body: payload }),

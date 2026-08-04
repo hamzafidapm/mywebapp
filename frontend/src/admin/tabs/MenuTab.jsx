@@ -121,5 +121,5 @@ export default function MenuTab() {
 }
 
 const miniLabel = { display: "block", fontFamily: "'IBM Plex Mono',monospace", fontSize: "9.5px", letterSpacing: ".12em", color: "#9C9285", textTransform: "uppercase", marginBottom: "6px" };
-const primaryBtn = { minHeight: "40px", padding: "0 16px", background: "#C6522A", border: "none", color: "#FFF3E4", fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" };
+const primaryBtn = { minHeight: "40px", padding: "0 16px", background: "#C6522A", border: "none", color: "#FFFFFF", fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" };
 const ghostBtn = { minHeight: "34px", padding: "0 12px", background: "transparent", border: "1px solid rgba(227,193,115,.35)", color: "#E3C173", fontSize: "11px", letterSpacing: ".08em", textTransform: "uppercase", cursor: "pointer", borderRadius: "2px" };
