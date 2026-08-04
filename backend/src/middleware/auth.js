@@ -28,4 +28,18 @@ function requireCustomer(req, res, next) {
   }
 }
 
-module.exports = { requireAdmin, requireCustomer };
+// Like requireCustomer, but proceeds even without a valid token — just leaves req.customer unset.
+function optionalCustomer(req, res, next) {
+  const header = req.headers.authorization || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
+  if (!token) return next();
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    if (payload.role === "customer") req.customer = payload;
+  } catch {
+    // ignore invalid/expired token — treat the request as a guest
+  }
+  next();
+}
+
+module.exports = { requireAdmin, requireCustomer, optionalCustomer };

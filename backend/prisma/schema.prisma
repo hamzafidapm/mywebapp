@@ -44,10 +44,13 @@ model Reservation {
   partySize        Int               @map("party_size")
   specialRequests  String?           @map("special_requests")
   status           ReservationStatus @default(PENDING)
+  customerId       String?           @map("customer_id")
+  customer         Customer?         @relation(fields: [customerId], references: [id])
   createdAt        DateTime          @default(now()) @map("created_at")
   updatedAt        DateTime          @updatedAt @map("updated_at")
 
   @@index([date, timeSlot])
+  @@index([customerId])
   @@map("reservations")
 }
 
@@ -74,11 +77,12 @@ model AdminUser {
 }
 
 model Customer {
-  id           String   @id @default(cuid())
+  id           String        @id @default(cuid())
   name         String
-  email        String   @unique
-  passwordHash String   @map("password_hash")
-  createdAt    DateTime @default(now()) @map("created_at")
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  reservations Reservation[]
 
   @@map("customers")
 }

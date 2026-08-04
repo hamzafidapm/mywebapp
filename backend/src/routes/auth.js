@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const prisma = require("../db");
 const { requireCustomer } = require("../middleware/auth");
+const { isPastDate } = require("../lib/reservationRules");
 
 const router = express.Router();
 
@@ -54,6 +55,35 @@ router.get("/me", requireCustomer, async (req, res) => {
   const customer = await prisma.customer.findUnique({ where: { id: req.customer.sub } });
   if (!customer) return res.status(404).json({ error: "Account not found." });
   res.json({ customer: { id: customer.id, name: customer.name, email: customer.email } });
+});
+
+// GET /api/auth/reservations
+router.get("/reservations", requireCustomer, async (req, res) => {
+  const reservations = await prisma.reservation.findMany({
+    where: { customerId: req.customer.sub },
+    orderBy: [{ date: "desc" }, { timeSlot: "desc" }]
+  });
+  res.json({ reservations });
+});
+
+// PUT /api/auth/reservations/:id/cancel
+router.put("/reservations/:id/cancel", requireCustomer, async (req, res) => {
+  const reservation = await prisma.reservation.findUnique({ where: { id: req.params.id } });
+  if (!reservation || reservation.customerId !== req.customer.sub) {
+    return res.status(404).json({ error: "Reservation not found." });
+  }
+  if (reservation.status === "CANCELLED") {
+    return res.status(409).json({ error: "That reservation is already cancelled." });
+  }
+  if (isPastDate(reservation.date)) {
+    return res.status(409).json({ error: "That reservation has already passed." });
+  }
+
+  const updated = await prisma.reservation.update({
+    where: { id: reservation.id },
+    data: { status: "CANCELLED" }
+  });
+  res.json({ reservation: updated });
 });
 
 module.exports = router;

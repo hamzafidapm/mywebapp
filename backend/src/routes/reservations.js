@@ -2,6 +2,7 @@ const express = require("express");
 const prisma = require("../db");
 const { sendEmail, reservationConfirmationEmail } = require("../lib/email");
 const { SLOTS, MAX_PER_SLOT, parseDateOnly, isPastDate, countForSlot } = require("../lib/reservationRules");
+const { optionalCustomer } = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -26,7 +27,7 @@ router.get("/availability", async (req, res) => {
 });
 
 // POST /api/reservations
-router.post("/", async (req, res) => {
+router.post("/", optionalCustomer, async (req, res) => {
   const { customerName, email, phone, date: dateStr, timeSlot, partySize, specialRequests } = req.body || {};
 
   if (!customerName || !String(customerName).trim()) return res.status(400).json({ error: "Name is required." });
@@ -56,7 +57,8 @@ router.post("/", async (req, res) => {
       timeSlot,
       partySize: size,
       specialRequests: specialRequests ? String(specialRequests).trim() : null,
-      status: "PENDING"
+      status: "PENDING",
+      customerId: req.customer ? req.customer.sub : null
     }
   });
 
